@@ -4,16 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>추억 길드 유틸리티</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <meta name="description" content="추억 길드 보스 공대 편성, 타이머, 공략 및 길드원 관리">
+    <link rel="stylesheet" href="site.css">
     <style>
         body { 
-            font-family: 'Noto Sans KR', sans-serif; 
+            font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif; 
             background-color: #1a1a1c; 
             color: #e5e7eb;
             overflow-y: scroll;
         }
-        .digital-font { font-family: 'Share Tech Mono', monospace; }
+        .digital-font { font-family: ui-monospace, 'Cascadia Mono', monospace; }
         
         /* 탭 스위치 스타일 */
         .tab-btn { position: relative; transition: all 0.2s ease; }
@@ -47,17 +47,29 @@
             text-align: center;
             cursor: pointer;
         }
+        nav .nav-shell { min-height: 4rem; }
+        #save-status { min-height: 1.5rem; }
+        #raid-planner { display: block; width: 100%; height: 950px; border: 0; border-radius: 14px; background: #f6f5ef; }
+        #raid-section { min-width: 0; }
+        :is(button, input, select, textarea):focus-visible { outline: 2px solid #a5b4fc; outline-offset: 3px; }
+        @media (max-width: 800px) {
+            nav .nav-shell { height: auto; flex-direction: column; align-items: flex-start; padding-top: .75rem; padding-bottom: .5rem; gap: .5rem; }
+            nav .nav-tabs { width: 100%; overflow-x: auto; white-space: nowrap; }
+            nav .nav-tabs button { flex: none; }
+            #member-content button { font-size: .875rem; }
+        }
     </style>
 </head>
 <body>
     <nav class="bg-[#121213] border-b border-zinc-800 sticky top-0 z-50 shadow-md">
-        <div class="max-w-[1200px] mx-auto px-4 flex items-center justify-between h-16">
+        <div class="max-w-[1200px] mx-auto px-4 flex items-center justify-between h-16 nav-shell">
             <div class="flex items-center gap-1.5 select-none">
                 <span class="text-xl drop-shadow-[0_0_8px_rgba(255,255,255,0.6)]">✨</span>
                 <span class="text-2xl font-black text-white tracking-wider drop-shadow-[0_0_8px_rgba(255,255,255,0.6)]">추억</span>
                 <span class="text-sm font-medium text-zinc-500 ml-1.5 pb-0.5">| 길드 유틸리티</span>
             </div>
-            <div class="flex gap-2">
+            <div class="flex gap-2 nav-tabs" aria-label="길드 메뉴">
+                <button onclick="switchTab('raid')" id="tab-raid-btn" class="tab-btn px-3 py-2 text-sm text-gray-400 hover:text-[#5b66f5]">🛡️ 보스 공대</button>
                 <button onclick="switchTab('timer')" id="tab-timer-btn" class="tab-btn active px-3 py-2 text-sm text-gray-400 hover:text-[#5b66f5]">⏰ 보스 타이머</button>
                 <button onclick="switchTab('boss')" id="tab-boss-btn" class="tab-btn px-3 py-2 text-sm text-gray-400 hover:text-[#5b66f5]">⚔️ 보스 공략</button>
                 <button onclick="switchTab('fountain')" id="tab-fountain-btn" class="tab-btn px-3 py-2 text-sm text-gray-400 hover:text-[#5b66f5]">🗿 현자의 분수</button>
@@ -68,7 +80,15 @@
     </nav>
 
     <main class="max-w-[1200px] mx-auto p-4 py-8">
+        <div class="mb-5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-zinc-300">
+            <span>이 브라우저에 편성과 기록을 저장합니다.</span>
+            <span id="save-status" role="status"></span>
+        </div>
         
+        <section id="raid-section" class="hidden" aria-label="보스 공대 편성">
+            <iframe id="raid-planner" src="raid-planner.html" title="기존 메이플플래닛 공대 편성표"></iframe>
+        </section>
+
         <!-- ================= 타이머 탭 ================= -->
         <section id="timer-section" class="block">
             <div class="flex items-center justify-center gap-4 mb-10">
@@ -92,7 +112,7 @@
         <section id="boss-section" class="hidden max-w-5xl mx-auto space-y-6">
             <div id="boss-listView" class="bg-[#242427] rounded-xl border border-zinc-700 p-8 shadow-lg">
                 <div class="flex justify-between items-center mb-6">
-                    <h2 class="text-xl font-bold text-white flex items-center gap-2">⚔️ 보스 공략 게시판 <span class="text-xs text-zinc-400 font-normal">(등록/수정/삭제 시 비밀번호 필요)</span></h2>
+                    <h2 class="text-xl font-bold text-white flex items-center gap-2">⚔️ 보스 공략 게시판 </h2>
                     <button onclick="openCreateBossModal()" class="bg-[#5b66f5] hover:bg-[#4f58d9] text-white px-5 py-2.5 rounded font-bold transition-colors shadow-lg text-sm flex items-center gap-1.5">✍️ 공략 글쓰기</button>
                 </div>
                 
@@ -249,19 +269,10 @@
 
         <!-- ================= 길드원 관리 탭 ================= -->
         <section id="member-section" class="hidden max-w-5xl mx-auto space-y-8">
-            <div id="member-lock-screen" class="bg-[#242427] rounded-xl border border-zinc-700 p-10 text-center shadow-lg max-w-md mx-auto mt-20">
-                <div class="text-5xl mb-4">🔒</div>
-                <h2 class="text-xl font-bold text-white mb-2">운영진 전용 메뉴</h2>
-                <p class="text-zinc-400 text-sm mb-6">해당 기능은 운영진만 접근할 수 있습니다.</p>
-                <input type="password" id="member-password" class="w-full bg-[#1a1a1c] border border-zinc-600 text-white p-3 rounded outline-none focus:border-[#5b66f5] mb-4 text-center font-bold tracking-widest" placeholder="비밀번호 입력" onkeypress="if(event.key==='Enter') unlockMemberTab()">
-                <div id="password-error" class="text-red-400 text-sm font-bold mb-4 hidden bg-red-500/10 border border-red-500/20 py-2 rounded">비밀번호가 일치하지 않습니다.</div>
-                <button onclick="unlockMemberTab()" class="w-full bg-[#5b66f5] hover:bg-[#4f58d9] text-white py-3 rounded font-bold transition-colors shadow-lg">잠금 해제</button>
-            </div>
-
-            <div id="member-content" class="hidden space-y-8">
+            <div id="member-content" class="space-y-8">
                 <div class="flex justify-between items-center bg-[#242427] border border-zinc-700 p-4 rounded-xl shadow-lg">
                     <button onclick="changeMonth(-1)" class="bg-zinc-700 hover:bg-zinc-600 text-white px-5 py-2 rounded font-bold transition-colors shadow">◀ 이전 달</button>
-                    <h2 class="text-2xl font-black text-white tracking-widest" id="month-display">2026년 9월</h2>
+                    <h2 class="text-2xl font-black text-white tracking-widest" id="month-display"></h2>
                     <button onclick="changeMonth(1)" class="bg-[#5b66f5] hover:bg-[#4f58d9] text-white px-5 py-2 rounded font-bold transition-colors shadow">다음 달 ▶</button>
                 </div>
 
@@ -347,8 +358,27 @@
             }, 150);
         }
 
+        const escapeText = value => String(value ?? '').replace(/[&<>"']/g, character =>
+            ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[character]));
+        let raidFrameObserver;
+        function fitRaidPlanner() {
+            const frame = document.getElementById('raid-planner');
+            const content = frame.contentDocument;
+            const body = content?.body;
+            if (!body?.querySelector('main')) return;
+            const resize = () => {
+                if (frame.offsetWidth === 0) return;
+                const height = Math.ceil(body.getBoundingClientRect().height);
+                if (height > 0 && frame.offsetHeight !== height) frame.style.height = height + 'px';
+            };
+            raidFrameObserver?.disconnect();
+            raidFrameObserver = new ResizeObserver(resize);
+            raidFrameObserver.observe(body);
+            resize();
+        }
+
         function switchTab(tab) {
-            ['timer', 'boss', 'fountain', 'distribute', 'member'].forEach(t => {
+            ['raid', 'timer', 'boss', 'fountain', 'distribute', 'member'].forEach(t => {
                 const btn = document.getElementById(`tab-${t}-btn`);
                 const sec = document.getElementById(`${t}-section`);
                 if(btn) {
@@ -370,6 +400,8 @@
                 activeSec.classList.remove('hidden');
                 activeSec.classList.add('block');
             }
+            if (tab === 'member') window.renderGuildMembers();
+            if (tab === 'raid') fitRaidPlanner();
         }
 
         function formatTime(secs) {
@@ -455,7 +487,7 @@
                                     <option value="바이퍼" ${m.job==='바이퍼'?'selected':''}>바이퍼</option>
                                     <option value="손님" ${m.job==='손님'?'selected':''}>손님</option>
                                 </select>
-                                <input type="text" onchange="updateName(${pIdx}, ${mIdx}, this.value)" value="${m.name}" class="bg-transparent text-sm font-bold border-b border-transparent hover:border-zinc-500 focus:border-[#5b66f5] outline-none w-full truncate ${m.isDead ? 'text-red-400' : 'text-gray-200'}">
+                                <input type="text" onchange="updateName(${pIdx}, ${mIdx}, this.value)" value="${escapeText(m.name)}" class="bg-transparent text-sm font-bold border-b border-transparent hover:border-zinc-500 focus:border-[#5b66f5] outline-none w-full truncate ${m.isDead ? 'text-red-400' : 'text-gray-200'}">
                                 <button onclick="removeMember(${pIdx}, ${mIdx})" class="text-xs text-red-500 opacity-0 group-hover:opacity-100 absolute right-2 top-2">✕</button>
                             </div>
                             <button onclick="toggleDeath(${pIdx}, ${mIdx})" class="w-full flex justify-between items-center p-1.5 rounded text-xs font-bold mb-1 transition-colors ${m.isDead ? 'bg-zinc-800 text-red-400 border border-red-500/30' : 'bg-[#1a1a1c] hover:bg-zinc-700 text-zinc-400'}">
@@ -688,24 +720,19 @@
         }, 1000);
 
         // ==========================================
-        // 2. 보스 공략 게시판 로직 (비밀번호 191919 인증 적용)
+        // 2. 보스 공략 게시판 로직
         // ==========================================
         window.bossPosts = [];
         window.currentPostId = null;
         window.isEditingPost = false;
 
-        window.verifyBossPassword = function(actionName, callback) {
-            const pw = prompt(`🛡️ [보스 공략 ${actionName}] 관리자 비밀번호를 입력하세요:`);
-            if (pw === null) return; // 취소
-            if (pw === '191919') {
-                callback();
-            } else {
-                alert('⚠️ 비밀번호가 일치하지 않습니다.');
-            }
-        };
+        function confirmBoardChange(action, callback) {
+            if (action === '삭제' && !window.confirm('이 공략을 삭제할까요?')) return;
+            callback();
+        }
 
         window.openCreateBossModal = function() {
-            window.verifyBossPassword('글쓰기', () => {
+            confirmBoardChange('글쓰기', () => {
                 window.isEditingPost = false;
                 window.currentPostId = null;
                 document.getElementById('boss-write-title').innerText = '✍️ 새로운 보스 공략 작성';
@@ -784,7 +811,7 @@
         };
 
         window.editCurrentBossPost = function() {
-            window.verifyBossPassword('수정', () => {
+            confirmBoardChange('수정', () => {
                 const post = window.bossPosts.find(p => p.id === window.currentPostId);
                 if(!post) return;
 
@@ -799,7 +826,7 @@
         };
 
         window.deleteCurrentBossPost = function() {
-            window.verifyBossPassword('삭제', () => {
+            confirmBoardChange('삭제', () => {
                 window.bossPosts = window.bossPosts.filter(p => p.id !== window.currentPostId);
                 window.saveBossData();
                 window.renderBossBoard();
@@ -858,10 +885,10 @@
                     <div class="bg-[#1a1a1c] border border-zinc-700 p-3.5 rounded-xl flex justify-between items-start gap-4 shadow-sm">
                         <div class="space-y-1 flex-1">
                             <div class="flex items-center gap-2">
-                                <span class="font-bold text-sm text-[#5b66f5]">${c.author}</span>
-                                <span class="text-[11px] text-zinc-500">${c.date}</span>
+                                <span class="font-bold text-sm text-[#5b66f5]">${escapeText(c.author)}</span>
+                                <span class="text-[11px] text-zinc-500">${escapeText(c.date)}</span>
                             </div>
-                            <div class="text-zinc-200 text-sm whitespace-pre-wrap">${c.text}</div>
+                            <div class="text-zinc-200 text-sm whitespace-pre-wrap">${escapeText(c.text)}</div>
                         </div>
                         <button onclick="removeComment('${c.id}')" class="text-xs text-red-400 hover:text-red-300 bg-red-500/10 border border-red-500/20 px-2.5 py-1 rounded transition-colors whitespace-nowrap">삭제</button>
                     </div>
@@ -887,10 +914,10 @@
                         <div class="col-span-1 text-center text-zinc-500 text-sm font-bold">${window.bossPosts.length - index}</div>
                         <div class="col-span-8 font-bold text-white group-hover:text-[#5b66f5] transition-colors truncate flex items-center gap-2">
                             <span>📌</span>
-                            <span class="truncate">${p.title}</span>
+                            <span class="truncate">${escapeText(p.title)}</span>
                             ${commentNum > 0 ? `<span class="text-xs text-[#5b66f5] bg-[#5b66f5]/10 px-1.5 py-0.2 rounded">${commentNum}</span>` : ''}
                         </div>
-                        <div class="col-span-3 text-right text-xs text-zinc-400 digital-font">${p.date || '-'}</div>
+                        <div class="col-span-3 text-right text-xs text-zinc-400 digital-font">${escapeText(p.date || '-')}</div>
                     </div>
                 `;
             });
@@ -1088,107 +1115,41 @@
         });
     </script>
     
-    <!-- ================= Firebase 실시간 클라우드 동기화 ================= -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        let currentDate = new Date();
-        window.activeYear = currentDate.getFullYear();
-        window.activeMonth = currentDate.getMonth() + 1;
-        window.guildDataByMonth = JSON.parse(localStorage.getItem('chuokGuildData')) || {}; 
-        window.isMemberTabUnlocked = false;
-        
-        let firebaseReady = false;
-        let setDocGlobal = null;
-        let guildDocRefGlobal = null;
-        let bossDocRefGlobal = null;
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyA6-WVBhlZx8PA8qTmrDlR03O0lIvdoRDc",
-            authDomain: "fighting-dog.firebaseapp.com",
-            projectId: "fighting-dog",
-            storageBucket: "fighting-dog.firebasestorage.app",
-            messagingSenderId: "254470661072",
-            appId: "1:254470661072:web:56207d4a96e0af6459cfd5",
-            measurementId: "G-WLCQFQFE02"
+    <script>
+        const siteStorage = {
+            guide: 'chuokGuildBossGuides',
+            members: 'chuokGuildData'
         };
-
-        async function initFirebase() {
+        function localData(key, fallback, validate) {
             try {
-                const app = initializeApp(firebaseConfig);
-                const auth = getAuth(app);
-                const db = getFirestore(app);
-                await signInAnonymously(auth);
-                
-                guildDocRefGlobal = doc(db, 'artifacts', 'fighting-dog', 'public', 'data', 'guildData', 'monthlyMembers');
-                bossDocRefGlobal = doc(db, 'artifacts', 'fighting-dog', 'public', 'data', 'bossData', 'boardPosts');
-                setDocGlobal = setDoc;
-                firebaseReady = true;
-
-                // 길드원 데이터 실시간 수신
-                onSnapshot(guildDocRefGlobal, (docSnap) => {
-                    if (docSnap.exists()) {
-                        const cloudData = docSnap.data().data;
-                        if(cloudData) {
-                            window.guildDataByMonth = cloudData;
-                            localStorage.setItem('chuokGuildData', JSON.stringify(window.guildDataByMonth)); 
-                            if (window.isMemberTabUnlocked) {
-                                window.ensureMonthData();
-                                window.renderGuildMembers();
-                            }
-                        }
-                    }
-                }, (error) => {});
-
-                // 보스 공략 게시판 데이터 실시간 수신
-                onSnapshot(bossDocRefGlobal, (docSnap) => {
-                    if (docSnap.exists()) {
-                        const cloudPosts = docSnap.data().posts;
-                        if(cloudPosts) {
-                            window.bossPosts = cloudPosts;
-                            window.renderBossBoard();
-                        }
-                    }
-                }, (error) => {});
-
-            } catch (e) {}
+                const saved = JSON.parse(localStorage.getItem(key));
+                return validate(saved) ? saved : fallback;
+            } catch {
+                return fallback;
+            }
         }
-
-        initFirebase();
-
-        window.saveGuildData = function() {
-            localStorage.setItem('chuokGuildData', JSON.stringify(window.guildDataByMonth));
-            if (firebaseReady && setDocGlobal && guildDocRefGlobal) {
-                setDocGlobal(guildDocRefGlobal, { data: window.guildDataByMonth }).catch(e => {});
+        function persistLocal(key, data) {
+            const status = document.getElementById('save-status');
+            try {
+                localStorage.setItem(key, JSON.stringify(data));
+                status.textContent = '저장 완료';
+                status.className = 'text-emerald-300';
+            } catch {
+                status.textContent = '저장할 수 없습니다. 브라우저 저장 설정을 확인해 주세요.';
+                status.className = 'text-red-300';
             }
-        };
-
-        window.saveBossData = function() {
-            if (firebaseReady && setDocGlobal && bossDocRefGlobal) {
-                setDocGlobal(bossDocRefGlobal, { posts: window.bossPosts }).catch(e => {});
-            }
-        };
-
-        window.unlockMemberTab = function() {
-            const pwInput = document.getElementById('member-password');
-            const errDiv = document.getElementById('password-error');
-            if (pwInput.value === '191919') {
-                window.isMemberTabUnlocked = true;
-                document.getElementById('member-lock-screen').classList.add('hidden');
-                document.getElementById('member-content').classList.remove('hidden');
-                document.getElementById('member-content').classList.add('block');
-                pwInput.value = ''; 
-                
-                document.getElementById('month-display').innerText = `${window.activeYear}년 ${window.activeMonth}월`;
-                window.ensureMonthData();
-                window.renderGuildMembers();
-            } else {
-                errDiv.classList.remove('hidden');
-                setTimeout(() => errDiv.classList.add('hidden'), 3000);
-            }
-        };
+        }
+        function isRecord(value) {
+            return value !== null && typeof value === 'object' && !Array.isArray(value);
+        }
+        const koreaDate = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Seoul', year:'numeric', month:'numeric'});
+        const currentDate = Object.fromEntries(koreaDate.formatToParts(new Date()).map(({type,value})=>[type,value]));
+        window.activeYear = Number(currentDate.year);
+        window.activeMonth = Number(currentDate.month);
+        window.guildDataByMonth = localData(siteStorage.members, {}, isRecord);
+        window.bossPosts = localData(siteStorage.guide, [], Array.isArray);
+        window.saveBossData = () => persistLocal(siteStorage.guide, window.bossPosts);
+        window.saveGuildData = () => persistLocal(siteStorage.members, window.guildDataByMonth);
 
         window.getActiveKey = function() {
             return `${window.activeYear}-${window.activeMonth}`;
@@ -1209,7 +1170,7 @@
             
             const newKey = window.getActiveKey();
             
-            if (!window.guildDataByMonth[newKey] || window.guildDataByMonth[newKey].length === 0) {
+            if (!Object.hasOwn(window.guildDataByMonth,newKey)) {
                 const previousData = window.guildDataByMonth[currentKey] || [];
                 
                 if (previousData.length > 0) {
@@ -1295,7 +1256,7 @@
 
                 const tag = document.createElement('div');
                 tag.className = `flex items-center gap-2 px-3 py-1.5 rounded font-bold text-sm shadow-sm transition-colors ${m.isVerified ? 'bg-zinc-700 text-gray-200' : 'bg-red-600 text-white border border-red-500/50'}`;
-                tag.innerHTML = `<span>${m.name}</span><button onclick="removeGuildMember('${m.id}')" class="text-xs opacity-50 hover:opacity-100 focus:outline-none">✕</button>`;
+                tag.innerHTML = `<span>${escapeText(m.name)}</span><button onclick="removeGuildMember('${m.id}')" class="text-xs opacity-50 hover:opacity-100 focus:outline-none">✕</button>`;
                 
                 if (m.role === 'master') masterContainer.appendChild(tag);
                 else if (m.role === 'admin') adminContainer.appendChild(tag);
@@ -1307,7 +1268,7 @@
                 dragItem.ondragstart = window.dragMember;
                 let roleIcon = m.role === 'master' ? '👑' : (m.role === 'admin' ? '🛡️' : '👤');
                 dragItem.className = "bg-[#242427] border border-zinc-600 hover:border-[#5b66f5] text-white p-3 rounded cursor-grab active:cursor-grabbing font-bold shadow transition-colors flex justify-between items-center group";
-                dragItem.innerHTML = `<span class="flex items-center gap-2"><span class="text-xs">${roleIcon}</span> ${m.name}</span><span class="text-xs text-zinc-500 group-hover:text-[#5b66f5]">:: 드래그</span>`;
+                dragItem.innerHTML = `<span class="flex items-center gap-2"><span class="text-xs">${roleIcon}</span> ${escapeText(m.name)}</span><span class="text-xs text-zinc-500 group-hover:text-[#5b66f5]">:: 드래그</span>`;
                 
                 if (m.isVerified) verifiedContainer.appendChild(dragItem);
                 else unverifiedContainer.appendChild(dragItem);
@@ -1341,13 +1302,16 @@
             }
         };
         
-        window.onload = function() {
+        window.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('raid-planner').addEventListener('load', fitRaidPlanner);
+            document.getElementById('month-display').textContent = `${window.activeYear}년 ${window.activeMonth}월`;
+            window.renderGuildMembers();
             renderParties();
             renderBossTimers();
             initFountain();
             calcDist();
             renderBossBoard();
-        };
+        });
     </script>
 </body>
 </html>
