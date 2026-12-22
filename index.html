@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>추억 길드 유틸리티</title>
     <meta name="description" content="추억 길드 보스 공대 편성, 타이머, 공략 및 길드원 관리">
-    <link rel="stylesheet" href="site.css">
+    <style>
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-0{bottom:0}.left-0{left:0}.right-2{right:.5rem}.top-0{top:0}.top-2{top:.5rem}.z-10{z-index:10}.z-50{z-index:50}.col-span-1{grid-column:span 1/span 1}.col-span-3{grid-column:span 3/span 3}.col-span-4{grid-column:span 4/span 4}.col-span-8{grid-column:span 8/span 8}.col-span-full{grid-column:1/-1}.mx-auto{margin-left:auto;margin-right:auto}.my-6{margin-top:1.5rem;margin-bottom:1.5rem}.mb-1{margin-bottom:.25rem}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-1\.5{margin-left:.375rem}.ml-2{margin-left:.5rem}.mt-1{margin-top:.25rem}.mt-10{margin-top:2.5rem}.mt-2{margin-top:.5rem}.mt-8{margin-top:2rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-\[100px\]{height:100px}.h-\[320px\]{height:320px}.h-full{height:100%}.max-h-\[150px\]{max-height:150px}.min-h-\[120px\]{min-height:120px}.min-h-\[150px\]{min-height:150px}.min-h-\[220px\]{min-height:220px}.min-h-\[250px\]{min-height:250px}.min-h-\[30px\]{min-height:30px}.w-36{width:9rem}.w-\[90px\]{width:90px}.w-full{width:100%}.min-w-0{min-width:0}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-6xl{max-width:72rem}.max-w-\[1200px\]{max-width:1200px}.flex-1{flex:1 1 0%}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-default{cursor:default}.cursor-grab{cursor:grab}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize-y{resize:vertical}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-x-4{-moz-column-gap:1rem;column-gap:1rem}.gap-y-1{row-gap:.25rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.space-y-8>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-zinc-800>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(39 39 42/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.rounded{border-radius:.25rem}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[\#5b66f5\]\/20{border-color:rgba(91,102,245,.2)}.border-\[\#5b66f5\]\/30{border-color:rgba(91,102,245,.3)}.border-\[\#5b66f5\]\/40{border-color:rgba(91,102,245,.4)}.border-\[\#5b66f5\]\/50{border-color:rgba(91,102,245,.5)}.border-blue-500\/30{border-color:rgba(59,130,246,.3)}.border-green-500\/30{border-color:rgba(34,197,94,.3)}.border-orange-500\/30{border-color:rgba(249,115,22,.3)}.border-red-500\/20{border-color:rgba(239,68,68,.2)}.border-red-500\/30{border-color:rgba(239,68,68,.3)}.border-red-500\/50{border-color:rgba(239,68,68,.5)}.border-transparent{border-color:transparent}.border-zinc-600{--tw-border-opacity:1;border-color:rgb(82 82 91/var(--tw-border-opacity,1))}.border-zinc-600\/50{border-color:rgba(82,82,91,.5)}.border-zinc-700{--tw-border-opacity:1;border-color:rgb(63 63 70/var(--tw-border-opacity,1))}.border-zinc-700\/80{border-color:rgba(63,63,70,.8)}.border-zinc-800{--tw-border-opacity:1;border-color:rgb(39 39 42/var(--tw-border-opacity,1))}.bg-\[\#121213\]{--tw-bg-opacity:1;background-color:rgb(18 18 19/var(--tw-bg-opacity,1))}.bg-\[\#1a1a1c\]{--tw-bg-opacity:1;background-color:rgb(26 26 28/var(--tw-bg-opacity,1))}.bg-\[\#1c1c1f\]{--tw-bg-opacity:1;background-color:rgb(28 28 31/var(--tw-bg-opacity,1))}.bg-\[\#242427\]{--tw-bg-opacity:1;background-color:rgb(36 36 39/var(--tw-bg-opacity,1))}.bg-\[\#242427\]\/60{background-color:rgba(36,36,39,.6)}.bg-\[\#5b66f5\]{--tw-bg-opacity:1;background-color:rgb(91 102 245/var(--tw-bg-opacity,1))}.bg-\[\#5b66f5\]\/10{background-color:rgba(91,102,245,.1)}.bg-\[\#5b66f5\]\/20{background-color:rgba(91,102,245,.2)}.bg-blue-500\/10{background-color:rgba(59,130,246,.1)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-gray-600{--tw-bg-opacity:1;background-color:rgb(75 85 99/var(--tw-bg-opacity,1))}.bg-green-500\/10{background-color:rgba(34,197,94,.1)}.bg-green-600{--tw-bg-opacity:1;background-color:rgb(22 163 74/var(--tw-bg-opacity,1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.bg-orange-600{--tw-bg-opacity:1;background-color:rgb(234 88 12/var(--tw-bg-opacity,1))}.bg-purple-600{--tw-bg-opacity:1;background-color:rgb(147 51 234/var(--tw-bg-opacity,1))}.bg-red-500\/10{background-color:rgba(239,68,68,.1)}.bg-red-500\/30{background-color:rgba(239,68,68,.3)}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.bg-yellow-500{--tw-bg-opacity:1;background-color:rgb(234 179 8/var(--tw-bg-opacity,1))}.bg-yellow-600{--tw-bg-opacity:1;background-color:rgb(202 138 4/var(--tw-bg-opacity,1))}.bg-zinc-600{--tw-bg-opacity:1;background-color:rgb(82 82 91/var(--tw-bg-opacity,1))}.bg-zinc-700{--tw-bg-opacity:1;background-color:rgb(63 63 70/var(--tw-bg-opacity,1))}.bg-zinc-800{--tw-bg-opacity:1;background-color:rgb(39 39 42/var(--tw-bg-opacity,1))}.bg-zinc-800\/80{background-color:rgba(39,39,42,.8)}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-0\.5{padding-bottom:.125rem}.pb-2{padding-bottom:.5rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pt-2{padding-top:.5rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-5xl{font-size:3rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.leading-relaxed{line-height:1.625}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-\[\#5b66f5\]{--tw-text-opacity:1;color:rgb(91 102 245/var(--tw-text-opacity,1))}.text-\[\#5b66f5\]\/70{color:rgba(91,102,245,.7)}.text-blue-200{--tw-text-opacity:1;color:rgb(191 219 254/var(--tw-text-opacity,1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-gray-200{--tw-text-opacity:1;color:rgb(229 231 235/var(--tw-text-opacity,1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-green-400{--tw-text-opacity:1;color:rgb(74 222 128/var(--tw-text-opacity,1))}.text-orange-300{--tw-text-opacity:1;color:rgb(253 186 116/var(--tw-text-opacity,1))}.text-orange-400{--tw-text-opacity:1;color:rgb(251 146 60/var(--tw-text-opacity,1))}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165/var(--tw-text-opacity,1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-yellow-400{--tw-text-opacity:1;color:rgb(250 204 21/var(--tw-text-opacity,1))}.text-zinc-200{--tw-text-opacity:1;color:rgb(228 228 231/var(--tw-text-opacity,1))}.text-zinc-300{--tw-text-opacity:1;color:rgb(212 212 216/var(--tw-text-opacity,1))}.text-zinc-400{--tw-text-opacity:1;color:rgb(161 161 170/var(--tw-text-opacity,1))}.text-zinc-500{--tw-text-opacity:1;color:rgb(113 113 122/var(--tw-text-opacity,1))}.text-zinc-600{--tw-text-opacity:1;color:rgb(82 82 91/var(--tw-text-opacity,1))}.opacity-0{opacity:0}.opacity-100{opacity:1}.opacity-50{opacity:.5}.opacity-60{opacity:.6}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-\[-5px_0_15px_rgba\(0\2c 0\2c 0\2c 0\.2\)\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[-5px_0_15px_rgba\(0\2c 0\2c 0\2c 0\.2\)\]{--tw-shadow:-5px 0 15px rgba(0,0,0,.2);--tw-shadow-colored:-5px 0 15px var(--tw-shadow-color)}.shadow-\[0_0_15px_rgba\(91\2c 102\2c 245\2c 0\.1\)\]{--tw-shadow:0 0 15px rgba(91,102,245,.1);--tw-shadow-colored:0 0 15px var(--tw-shadow-color)}.shadow-\[0_0_15px_rgba\(91\2c 102\2c 245\2c 0\.1\)\],.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.drop-shadow-\[0_0_8px_rgba\(255\2c 255\2c 255\2c 0\.6\)\]{--tw-drop-shadow:drop-shadow(0 0 8px hsla(0,0%,100%,.6))}.drop-shadow-\[0_0_8px_rgba\(255\2c 255\2c 255\2c 0\.6\)\],.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-1000{transition-duration:1s}.duration-300{transition-duration:.3s}.ease-linear{transition-timing-function:linear}.hover\:border-\[\#5b66f5\]:hover{--tw-border-opacity:1;border-color:rgb(91 102 245/var(--tw-border-opacity,1))}.hover\:border-zinc-400:hover{--tw-border-opacity:1;border-color:rgb(161 161 170/var(--tw-border-opacity,1))}.hover\:border-zinc-500:hover{--tw-border-opacity:1;border-color:rgb(113 113 122/var(--tw-border-opacity,1))}.hover\:bg-\[\#242427\]\/60:hover{background-color:rgba(36,36,39,.6)}.hover\:bg-\[\#4f58d9\]:hover{--tw-bg-opacity:1;background-color:rgb(79 88 217/var(--tw-bg-opacity,1))}.hover\:bg-blue-500:hover{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.hover\:bg-green-500:hover{--tw-bg-opacity:1;background-color:rgb(34 197 94/var(--tw-bg-opacity,1))}.hover\:bg-red-500:hover{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.hover\:bg-red-700:hover{--tw-bg-opacity:1;background-color:rgb(185 28 28/var(--tw-bg-opacity,1))}.hover\:bg-zinc-500:hover{--tw-bg-opacity:1;background-color:rgb(113 113 122/var(--tw-bg-opacity,1))}.hover\:bg-zinc-600:hover{--tw-bg-opacity:1;background-color:rgb(82 82 91/var(--tw-bg-opacity,1))}.hover\:bg-zinc-700:hover{--tw-bg-opacity:1;background-color:rgb(63 63 70/var(--tw-bg-opacity,1))}.hover\:text-\[\#5b66f5\]:hover{--tw-text-opacity:1;color:rgb(91 102 245/var(--tw-text-opacity,1))}.hover\:text-red-300:hover{--tw-text-opacity:1;color:rgb(252 165 165/var(--tw-text-opacity,1))}.hover\:text-red-400:hover{--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:text-zinc-200:hover{--tw-text-opacity:1;color:rgb(228 228 231/var(--tw-text-opacity,1))}.hover\:opacity-100:hover{opacity:1}.focus\:border-\[\#5b66f5\]:focus{--tw-border-opacity:1;border-color:rgb(91 102 245/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:cursor-grabbing:active{cursor:grabbing}.group:hover .group-hover\:text-\[\#5b66f5\]{--tw-text-opacity:1;color:rgb(91 102 245/var(--tw-text-opacity,1))}.group:hover .group-hover\:opacity-100{opacity:1}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width:1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
     <style>
         body { 
             font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif; 
@@ -86,7 +88,864 @@
         </div>
         
         <section id="raid-section" class="hidden" aria-label="보스 공대 편성">
-            <iframe id="raid-planner" src="raid-planner.html" title="기존 메이플플래닛 공대 편성표"></iframe>
+            <iframe id="raid-planner" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;theme-color&quot; content=&quot;#182f2b&quot;&gt;
+&lt;title&gt;메이플플래닛 공대 편성&lt;/title&gt;
+&lt;style&gt;
+:root{color-scheme:light;--ink:#202a25;--muted:#59655e;--forest:#182f2b;--green:#245e4a;--green-pale:#e6f1ea;--paper:#f6f5ef;--card:#fffefa;--line:#dfdfd3;--orange:#f0b76a;--warn:#8b3b22;--warn-bg:#f9e8dd;--radius:18px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 &quot;Malgun Gothic&quot;,&quot;Apple SD Gothic Neo&quot;,&quot;Noto Sans CJK KR&quot;,system-ui,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.55}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b56a27;outline-offset:2px}
+[hidden]{display:none!important}
+.shell{max-width:1450px;margin:auto;padding:0 38px}
+.top{background:var(--forest);color:#f8f7f0}
+.top .shell{padding-top:32px}
+.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding-bottom:26px}
+.kicker{margin:0 0 4px;color:#f5bc75;font-size:13px;font-weight:700;letter-spacing:.03em}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,4vw,48px);line-height:1.23;letter-spacing:-.055em}
+h2{font-size:clamp(23px,2.7vw,34px);line-height:1.22;letter-spacing:-.045em}
+h3{font-size:17px;letter-spacing:-.025em}
+.tabs,.actions,.chips{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tabs{gap:4px}
+.tab{background:transparent;border:0;border-radius:10px 10px 0 0;padding:11px 17px;color:#d8e3dd;font-weight:700}
+.tab[aria-pressed=true]{background:var(--paper);color:var(--forest)}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:8px 13px;font-weight:700;white-space:nowrap}
+.btn:hover{filter:brightness(.97)}
+.btn.main{background:var(--green);color:white;border-color:var(--green)}
+.btn.light{background:var(--orange);border-color:var(--orange);color:#2b261d}
+.btn.top-action{background:transparent;color:#f7f7ee;border-color:#587065}
+.small{padding:5px 9px;font-size:13px}
+main.shell{padding-top:24px;padding-bottom:36px}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.sidebar{padding:16px;position:sticky;top:12px}
+.sidebar-header,.panel-heading,.party-heading,.form-head,.preview-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sidebar-header{margin-bottom:10px}
+.subtle{color:var(--muted);font-size:13px}
+label{display:grid;gap:4px;font-size:13px;font-weight:700;color:#42534a;min-width:0}
+input,select,textarea{border:1px solid #d0d7cd;border-radius:8px;background:#fff;color:var(--ink);min-width:0;padding:8px 9px;width:100%}
+input::placeholder{color:#68736d}
+textarea{resize:vertical}
+.filters{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.boss-list{display:grid;gap:4px;margin-top:12px;max-height:calc(100vh - 275px);min-height:230px;overflow:auto;padding-right:3px}
+.boss-button{background:transparent;border:1px solid transparent;color:var(--ink);border-radius:10px;text-align:left;width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 8px;font-weight:700}
+.boss-button:hover{background:#f0f2ea}
+.boss-button[aria-current=true]{background:var(--green-pale);border-color:#b8cebf;color:#174d3a}
+.boss-count{font-size:12px;font-variant-numeric:tabular-nums;color:#466257;white-space:nowrap}
+.boss-group{color:var(--muted);font-size:12px;font-weight:700;margin:7px 7px 1px}
+.detail{min-width:0}
+.summary{padding:23px}
+.heading-line{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.chips{margin-top:12px}
+.chip{display:inline-block;border-radius:999px;background:#eff1e8;padding:3px 9px;color:#40564b;font-size:12px;font-weight:700}
+.chip.ok{background:var(--green-pale);color:#1d503e}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.rules{margin:11px 0 0;color:var(--muted);font-size:14px}
+a{color:var(--green);text-underline-offset:3px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:17px 0}
+.stat{padding:10px 11px;background:#f1f4ed;border-radius:10px;border:1px solid #e6eae1}
+.stat span{display:block;font-size:12px;color:var(--muted)}
+.stat strong{display:block;font-size:23px;font-variant-numeric:tabular-nums;color:var(--forest);line-height:1.3}
+.setup{display:grid;grid-template-columns:minmax(160px,1fr) 110px minmax(160px,1.25fr);gap:10px}
+.setup.custom{grid-template-columns:repeat(2,minmax(145px,1fr))}
+.party-area{display:grid;gap:10px;margin-top:12px}
+.party-area&gt;.card{overflow:hidden}
+.party-heading{padding:12px 16px;background:#edf2e9;border-bottom:1px solid var(--line)}
+.party-heading .chips{margin:0;gap:4px}
+.party-heading .chip{background:#f9faf5}
+.table-scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:8px 10px;border-bottom:1px solid #eaeae0;vertical-align:middle}
+th{color:#4d5e54;font-size:12px;background:#f9f9f3;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+.party-table th,.party-table td{padding:6px 8px}
+.party-table td:first-child,.party-table th:first-child{padding-left:16px}
+.party-table{min-width:685px}
+.party-table select{padding:6px;font-size:13px}
+.job-detail{font-size:12px;color:#3d5347;min-width:110px}
+.job-detail strong{display:block}
+.status-text{font-size:12px;font-weight:700;color:#52685b;white-space:nowrap}
+.status-text.warn{color:var(--warn)}
+.role-picker{min-width:103px}
+.name-picker{min-width:163px}
+.preview{margin-top:12px;padding:15px}
+.preview-head{margin-bottom:8px}
+#announcement{background:#f3f6ef;display:block;min-height:105px;font-size:13px}
+#roster,.reference{padding:18px}
+.roster-form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:12px 0 18px}
+.roster-form .wide{grid-column:span 2}
+.roster-form .memo{grid-column:span 4}
+.roster-form .actions{grid-column:span 2;align-self:end;justify-content:flex-end}
+.roster-table{min-width:510px}
+.boss-list{margin-top:8px}
+#boss-count{margin:0 0 8px}
+.empty{padding:16px;color:var(--muted)}
+.footer{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.footer .actions{gap:4px}
+.toast{position:fixed;z-index:2;bottom:20px;right:20px;background:var(--forest);color:white;padding:10px 15px;border-radius:9px;max-width:calc(100vw - 40px);box-shadow:0 4px 22px #16322942}
+.reference .table-scroll{margin-top:12px}
+.reference table{min-width:680px}
+.footnote{margin-top:9px}
+.startup-note{margin-bottom:12px;padding:12px 15px;border:1px solid #e8c7b3;border-radius:10px;background:var(--warn-bg);color:var(--warn)}
+.roster-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:15px 0 10px}
+.roster-tools label{min-width:135px}
+.manage-list{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.manage-list .chip{display:flex;align-items:center;gap:7px}
+.manage-list button{padding:1px 6px}
+.guild-manager{border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin:10px 0}
+.guild-manager summary{cursor:pointer;font-weight:700}
+.category-form{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin-top:10px}
+.group-row th{background:var(--green-pale)}
+.member-message{grid-column:1/-1;padding:7px 10px;border-radius:8px;background:var(--green-pale);color:var(--green);font-size:13px}
+.member-message[data-error=true]{background:var(--warn-bg);color:var(--warn)}
+#member-form [aria-invalid=true]{border-color:var(--warn)}
+@media(max-width:1000px){.shell{padding-inline:20px}.layout{grid-template-columns:225px minmax(0,1fr);gap:12px}.summary{padding:16px}.roster-form{grid-template-columns:repeat(3,minmax(0,1fr))}.roster-form .memo{grid-column:span 2}.roster-form .actions{grid-column:span 1}}
+@media(max-width:760px){.shell{padding-inline:12px}.top .shell{padding-top:20px}.heading{padding-bottom:16px;align-items:center;gap:10px}.layout{grid-template-columns:1fr}.sidebar{position:static}.boss-list{min-height:0;max-height:205px;display:grid;grid-template-columns:1fr 1fr}.boss-group{grid-column:1/-1}.heading .btn{font-size:12px}.setup{grid-template-columns:minmax(0,1fr) 95px}.setup label:last-child{grid-column:1/-1}.stats{gap:5px}.stat{padding:6px 8px}.stat strong{font-size:20px}.party-heading{align-items:flex-start}.party-heading .chips{justify-content:flex-end}.party-heading .chip{font-size:11px}.roster-form{grid-template-columns:repeat(2,minmax(0,1fr))}.roster-form .actions{grid-column:1/-1}.table-scroll{overscroll-behavior-x:contain}}
+@media(prefers-reduced-motion:no-preference){button{transition:background-color .13s,border-color .13s}}
+.boss-list{max-height:610px}
+@media(max-width:760px){.boss-list{max-height:205px}}
+.squad-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.squad-tabs{display:flex;gap:.25rem;padding:.25rem;border-radius:.65rem;background:#edf2eb}
+.squad-tabs button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.danger-button{color:#8c3328}
+.confirm-dialog{width:min(25rem,calc(100% - 2rem));border:1px solid var(--line);border-radius:1rem;padding:1.25rem;color:var(--ink);background:var(--card)}
+.confirm-dialog::backdrop{background:#172a25a0}
+.confirm-dialog p{margin:.6rem 0 1rem}
+.confirm-dialog .actions{justify-content:flex-end}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header class=&quot;top&quot;&gt;
+  &lt;div class=&quot;shell&quot;&gt;
+    &lt;div class=&quot;heading&quot;&gt;
+      &lt;div&gt;&lt;p class=&quot;kicker&quot;&gt;메이플플래닛&lt;/p&gt;&lt;h1&gt;공대 편성&lt;/h1&gt;&lt;/div&gt;
+      &lt;button id=&quot;add-member&quot; class=&quot;btn light&quot; type=&quot;button&quot;&gt;＋ 대원 등록&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;nav class=&quot;tabs&quot; aria-label=&quot;편성 도구&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;tab&quot; data-view=&quot;planner&quot; aria-pressed=&quot;true&quot;&gt;보스별 편성&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;tab&quot; data-view=&quot;catalog&quot; aria-pressed=&quot;false&quot;&gt;보스 관리&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;tab&quot; data-view=&quot;roster&quot; aria-pressed=&quot;false&quot;&gt;대원 명단&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;tab&quot; data-view=&quot;jobs&quot; aria-pressed=&quot;false&quot;&gt;직업 관리&lt;/button&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+&lt;main class=&quot;shell&quot;&gt;
+  &lt;p id=&quot;startup-note&quot; class=&quot;startup-note&quot; role=&quot;status&quot;&gt;&lt;strong&gt;HTML 파일을 다운로드해 크롬이나 엣지에서 열어 주세요.&lt;/strong&gt; 채팅이나 디스코드의 파일 미리보기에서는 대원 추가 버튼이 작동하지 않을 수 있습니다.&lt;/p&gt;
+  &lt;div class=&quot;layout&quot; id=&quot;planner&quot;&gt;
+    &lt;aside class=&quot;card sidebar&quot; aria-label=&quot;보스 목록&quot;&gt;
+      &lt;div class=&quot;sidebar-header&quot;&gt;&lt;h3&gt;보스 목록&lt;/h3&gt;&lt;button id=&quot;manage-bosses&quot; class=&quot;btn small&quot; type=&quot;button&quot;&gt;추가·삭제&lt;/button&gt;&lt;/div&gt;
+      &lt;p id=&quot;boss-count&quot; class=&quot;subtle footnote&quot;&gt;&lt;/p&gt;
+      &lt;input id=&quot;boss-search&quot; type=&quot;search&quot; aria-label=&quot;보스 검색&quot; placeholder=&quot;보스 이름 검색&quot;&gt;
+      &lt;div class=&quot;filters&quot;&gt;
+        &lt;select id=&quot;boss-filter&quot; aria-label=&quot;보스 분류&quot;&gt;&lt;option value=&quot;&quot;&gt;전체 분류&lt;/option&gt;&lt;/select&gt;
+        &lt;select id=&quot;progress-filter&quot; aria-label=&quot;편성 현황 필터&quot;&gt;
+          &lt;option value=&quot;&quot;&gt;전체 현황&lt;/option&gt;&lt;option value=&quot;working&quot;&gt;배치된 공대&lt;/option&gt;&lt;option value=&quot;open&quot;&gt;빈자리 있음&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/div&gt;
+      &lt;div id=&quot;boss-list&quot; class=&quot;boss-list&quot;&gt;&lt;/div&gt;
+    &lt;/aside&gt;
+    &lt;section id=&quot;detail&quot; class=&quot;detail&quot; aria-label=&quot;선택한 보스 편성&quot;&gt;&lt;/section&gt;
+  &lt;/div&gt;
+  &lt;section id=&quot;catalog&quot; class=&quot;reference card&quot; hidden&gt;
+    &lt;div class=&quot;panel-heading&quot;&gt;&lt;h2&gt;보스 관리&lt;/h2&gt;&lt;span id=&quot;catalog-count&quot; class=&quot;chip&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;form id=&quot;boss-form&quot; class=&quot;roster-form&quot;&gt;
+      &lt;label class=&quot;wide&quot;&gt;보스명&lt;input name=&quot;name&quot; maxlength=&quot;45&quot; required placeholder=&quot;예: 노말 혼테일&quot;&gt;&lt;/label&gt;
+      &lt;label&gt;분류&lt;select name=&quot;kind&quot;&gt;&lt;option&gt;주간&lt;/option&gt;&lt;option&gt;일일&lt;/option&gt;&lt;option&gt;파티&lt;/option&gt;&lt;option&gt;필드&lt;/option&gt;&lt;option&gt;길드&lt;/option&gt;&lt;option&gt;직접 편성&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+      &lt;label&gt;최대 인원&lt;input name=&quot;maximum&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;30&quot; value=&quot;6&quot; required&gt;&lt;/label&gt;
+      &lt;label&gt;도전 횟수&lt;input name=&quot;frequency&quot; maxlength=&quot;35&quot; placeholder=&quot;예: 주 1회&quot;&gt;&lt;/label&gt;
+      &lt;label class=&quot;wide&quot;&gt;입장 조건 / 메모&lt;input name=&quot;memo&quot; maxlength=&quot;155&quot;&gt;&lt;/label&gt;
+      &lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;btn main&quot; type=&quot;submit&quot;&gt;보스 추가&lt;/button&gt;&lt;/div&gt;
+    &lt;/form&gt;
+    &lt;div class=&quot;table-scroll&quot;&gt;
+      &lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;보스&lt;/th&gt;&lt;th&gt;분류&lt;/th&gt;&lt;th&gt;도전 횟수&lt;/th&gt;&lt;th&gt;최대 인원&lt;/th&gt;&lt;th&gt;관리&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;catalog-list&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+  &lt;section id=&quot;roster&quot; class=&quot;card&quot; hidden&gt;
+    &lt;div class=&quot;panel-heading&quot;&gt;&lt;h2&gt;대원 명단&lt;/h2&gt;&lt;span id=&quot;member-count&quot; class=&quot;chip&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;form id=&quot;member-form&quot; class=&quot;roster-form&quot; novalidate&gt;
+      &lt;label class=&quot;wide&quot;&gt;캐릭터 닉네임 (필수)&lt;input name=&quot;name&quot; maxlength=&quot;24&quot; required autocomplete=&quot;off&quot; placeholder=&quot;게임 닉네임&quot;&gt;&lt;/label&gt;
+      &lt;label class=&quot;wide&quot;&gt;직업&lt;select name=&quot;job&quot;&gt;&lt;/select&gt;&lt;/label&gt;
+      &lt;label&gt;길드&lt;select name=&quot;guild&quot;&gt;&lt;/select&gt;&lt;/label&gt;
+      &lt;label&gt;스공 (선택)&lt;input name=&quot;power&quot; type=&quot;text&quot; inputmode=&quot;decimal&quot; maxlength=&quot;20&quot; placeholder=&quot;예: 12.5 또는 12.5만&quot;&gt;&lt;/label&gt;
+      &lt;label class=&quot;memo&quot;&gt;가능 시간 / 메모&lt;input name=&quot;memo&quot; maxlength=&quot;110&quot; placeholder=&quot;예: 평일 22시 이후&quot;&gt;&lt;/label&gt;
+      &lt;div class=&quot;actions&quot;&gt;&lt;button id=&quot;cancel-edit&quot; class=&quot;btn&quot; type=&quot;button&quot; hidden&gt;취소&lt;/button&gt;&lt;button id=&quot;submit-member&quot; class=&quot;btn main&quot; type=&quot;submit&quot;&gt;대원 추가&lt;/button&gt;&lt;/div&gt;
+      &lt;p id=&quot;member-message&quot; class=&quot;member-message&quot; role=&quot;status&quot; aria-live=&quot;polite&quot; hidden&gt;&lt;/p&gt;
+    &lt;/form&gt;
+    &lt;details class=&quot;guild-manager&quot; id=&quot;guild-manager&quot;&gt;
+      &lt;summary&gt;길드 관리&lt;/summary&gt;
+      &lt;form id=&quot;guild-form&quot; class=&quot;category-form&quot;&gt;&lt;label&gt;길드명&lt;input name=&quot;category&quot; maxlength=&quot;30&quot; required&gt;&lt;/label&gt;&lt;button class=&quot;btn small&quot; type=&quot;submit&quot;&gt;길드 추가&lt;/button&gt;&lt;/form&gt;
+      &lt;div id=&quot;guild-list&quot; class=&quot;manage-list&quot;&gt;&lt;/div&gt;
+    &lt;/details&gt;
+    &lt;div class=&quot;roster-tools&quot;&gt;
+      &lt;label&gt;길드별 보기&lt;select id=&quot;guild-filter&quot;&gt;&lt;/select&gt;&lt;/label&gt;
+      &lt;label&gt;직업별 보기&lt;select id=&quot;job-filter&quot;&gt;&lt;/select&gt;&lt;/label&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;table-scroll&quot;&gt;
+      &lt;table class=&quot;roster-table&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;닉네임&lt;/th&gt;&lt;th&gt;길드&lt;/th&gt;&lt;th&gt;직업&lt;/th&gt;&lt;th&gt;스공&lt;/th&gt;&lt;th&gt;가능 시간 / 메모&lt;/th&gt;&lt;th&gt;관리&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;member-list&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+  &lt;section id=&quot;jobs&quot; class=&quot;reference card&quot; hidden&gt;
+    &lt;div class=&quot;panel-heading&quot;&gt;&lt;h2&gt;직업 관리&lt;/h2&gt;&lt;span class=&quot;chip&quot; id=&quot;job-count&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;form id=&quot;job-form&quot; class=&quot;category-form&quot;&gt;&lt;label&gt;직업명&lt;input name=&quot;category&quot; maxlength=&quot;30&quot; required&gt;&lt;/label&gt;
+      &lt;label&gt;공격 유형&lt;select name=&quot;attack&quot;&gt;&lt;option&gt;미지정&lt;/option&gt;&lt;option&gt;물리&lt;/option&gt;&lt;option&gt;마법&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+      &lt;button class=&quot;btn small&quot; type=&quot;submit&quot;&gt;직업 추가&lt;/button&gt;&lt;/form&gt;
+    &lt;p class=&quot;subtle footnote&quot;&gt;버프 집계는 직업 기준입니다. 실제 스킬 습득 여부는 대원에게 확인하세요.&lt;/p&gt;
+    &lt;div class=&quot;table-scroll&quot;&gt;
+      &lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;직업&lt;/th&gt;&lt;th&gt;소속&lt;/th&gt;&lt;th&gt;직군&lt;/th&gt;&lt;th&gt;공격&lt;/th&gt;&lt;th&gt;파티 스킬&lt;/th&gt;&lt;th&gt;공대 역할&lt;/th&gt;&lt;th&gt;관리&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;job-list&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+  &lt;footer class=&quot;footer&quot;&gt;
+    &lt;span id=&quot;storage-note&quot; class=&quot;subtle&quot;&gt;이 브라우저에 자동 저장 · 보스 정보 2026.12.14 기준&lt;/span&gt;
+    &lt;div class=&quot;actions&quot;&gt;
+      &lt;button class=&quot;btn small&quot; type=&quot;button&quot; id=&quot;export-data&quot;&gt;백업 내보내기&lt;/button&gt;
+      &lt;button class=&quot;btn small&quot; type=&quot;button&quot; id=&quot;import-data&quot;&gt;백업 불러오기&lt;/button&gt;
+      &lt;input id=&quot;backup-file&quot; type=&quot;file&quot; accept=&quot;.json,application/json&quot; hidden&gt;
+    &lt;/div&gt;
+  &lt;/footer&gt;
+&lt;/main&gt;
+&lt;dialog id=&quot;confirm-action&quot; class=&quot;confirm-dialog&quot; aria-labelledby=&quot;confirm-title&quot; aria-describedby=&quot;confirm-message&quot;&gt;
+  &lt;form method=&quot;dialog&quot;&gt;
+    &lt;h2 id=&quot;confirm-title&quot;&gt;변경 확인&lt;/h2&gt;
+    &lt;p id=&quot;confirm-message&quot;&gt;&lt;/p&gt;
+    &lt;div class=&quot;actions&quot;&gt;
+      &lt;button class=&quot;btn&quot; value=&quot;cancel&quot; autofocus&gt;취소&lt;/button&gt;
+      &lt;button class=&quot;btn main&quot; id=&quot;confirm-accept&quot; value=&quot;apply&quot;&gt;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;
+&lt;div id=&quot;toast&quot; class=&quot;toast&quot; role=&quot;status&quot; hidden&gt;&lt;/div&gt;
+&lt;script&gt;
+&#x27;use strict&#x27;;
+const DATA = {&quot;bosses&quot;: [{&quot;id&quot;: &quot;b1&quot;, &quot;name&quot;: &quot;익스트림 자쿰&quot;, &quot;kind&quot;: &quot;주간&quot;, &quot;level&quot;: 150, &quot;minimum&quot;: 1, &quot;maximum&quot;: 6, &quot;rating&quot;: null, &quot;recommended&quot;: null, &quot;frequency&quot;: &quot;주 1회&quot;, &quot;memo&quot;: &quot;불의 눈. 입장 시 카오스 자쿰 횟수도 1회 차감.&quot;, &quot;source&quot;: &quot;https://mapleplanet.io/news/updates/779&quot;, &quot;target&quot;: 6, &quot;slots&quot;: 6}, {&quot;id&quot;: &quot;b2&quot;, &quot;name&quot;: &quot;카오스 자쿰&quot;, &quot;kind&quot;: &quot;주간&quot;, &quot;level&quot;: 100, &quot;minimum&quot;: null, &quot;maximum&quot;: null, &quot;rating&quot;: null, &quot;recommended&quot;: null, &quot;frequency&quot;: &quot;주 2회&quot;, &quot;memo&quot;: &quot;불의 눈. 카오스 2회를 먼저 소진하면 익스트림 입장 불가.&quot;, &quot;source&quot;: &quot;https://mapleplanet.io/news/updates/779&quot;, &quot;target&quot;: 6, &quot;slots&quot;: 30}, {&quot;id&quot;: &quot;b3&quot;, &quot;name&quot;: &quot;카오스 혼테일&quot;, &quot;kind&quot;: &quot;주간&quot;, &quot;level&quot;: 110, &quot;minimum&quot;: null, &quot;maximum&quot;: null, &quot;rating&quot;: null, &quot;recommended&quot;: null, &quot;frequency&quot;: &quot;주 2회&quot;, &quot;memo&quot;: &quot;마뇽의 울음소리. 유혹·해제·생존 담당 확인.&quot;, &quot;source&quot;: &quot;https://mapleplanet.io/news/updates/689&quot;, &quot;target&quot;: 6, &quot;slots&quot;: 30}, {&quot;id&quot;: &quot;b4&quot;, &quot;name&quot;: &quot;노말 요괴 대사&quot;, &quot;kind&quot;: &quot;주간&quot;, &quot;level&quot;: 190, &quot;minimum&quot;: null, &quot;maximum&quot;: 12, &quot;rating&quot;: null, &quot;recommended&quot;: null, &quot;frequency&quot;: &quot;주 1회&quot;, &quot;memo&quot;: &quot;이지와 횟수 공유. 타락한 정령을 처리할 마법 공격 담당 배치.&quot;, &quot;source&quot;: &quot;https://mapleplanet.io/news/updates/705&quot;, &quot;target&quot;: 12, &quot;slots&quot;: 12}, {&quot;id&quot;: &quot;b5&quot;, &quot;name&quot;: &quot;이지 요괴 대사&quot;, &quot;kind&quot;: &quot;주간&quot;, &quot;level&quot;: 155, &quot;minimum&quot;: 6, &quot;maximum&quot;: 12, &quot;rating&quot;: null, &quot;recommended&quot;: null, &quot;frequency&quot;: &quot;주 1회&quot;, &quot;memo&quot;: &quot;노말과 횟수 공유. 소림사 선행 완료 후 대기실 입장.&quot;, &quot;source&quot;: &quot;https://mapleplanet.io/news/updates/763&quot;, &quot;target&quot;: 6, &quot;slots&quot;: 12}, {&quot;id&quot;: &quot;b6&quot;, &quot;name&quot;: &quot;하드 반 레온&quot;, &quot;kind&quot;: &quot;주간&quot;, &quot;level&quot;: 200, &quot;minimum&quot;: 6, &quot;maximum&quot;: 12, &quot;rating&quot;: 200, &quot;recommended&quot;: 250, &quot;frequency&quot;: &quot;주 1회&quot;, &quot;memo&quot;: &quot;선행 사자왕의 문지기. 5배수 채널. 레이팅 250 미만은 피해 감소.&quot;, &quot;source&quot;: &quot;https://mapleplanet.io/news/updates/757&quot;, &quot;target&quot;: 12, &quot;slots&quot;: 12}, {&quot;id&quot;: &quot;b7&quot;, &quot;name&quot;: &quot;노말 반 레온&quot;, &quot;kind&quot;: &quot;주간&quot;, &quot;level&quot;: 200, &quot;minimum&quot;: 6, &quot;maximum&quot;: 12, &quot;rating&quot;: 30, &quot;recommended&quot;: null, &quot;frequency&quot;: &quot;주 1회&quot;, &quot;memo&quot;: &quot;선행 사자왕의 문지기. 하드와 횟수 별도.&quot;, &quot;source&quot;: &quot;https://mapleplanet.io/news/updates/772&quot;, &quot;target&quot;: 6, &quot;slots&quot;: 12}, {&quot;id&quot;: &quot;b8&quot;, &quot;name&quot;: &quot;두꺼비 영주&quot;, &quot;kind&quot;: &quot;주간&quot;, &quot;level&quot;: 160, &quot;minimum&quot;: null, &quot;maximum&quot;: null, &quot;rating&quot;: null, &quot;recommended&quot;: null, &quot;frequency&quot;: &quot;주 1회&quot;, &quot;memo&quot;: &quot;원정대 전원이 파티에 가입해야 함. 인원 상한은 게임에서 확인.&quot;, &quot;source&quot;: &quot;https://mapleplanet.io/news/updates/689&quot;, &quot;target&quot;: 12, &quot;slots&quot;: 30}, {&quot;id&quot;: &quot;b9&quot;, &quot;name&quot;: &quot;대두목&quot;, &quot;kind&quot;: &quot;주간&quot;, &quot;level&quot;: null, &quot;minimum&quot;: null, &quot;maximum&quot;: 6, &quot;rating&quot;: null, &quot;recommended&quot;: null, &quot;frequency&quot;: &quot;주 2회&quot;, &quot;memo&quot;: &quot;한 파티 단위. 파티장이 여두목의 빗을 준비.&quot;, &quot;source&quot;: &quot;https://mapleplanet.io/news/updates/689&quot;, &quot;target&quot;: 6, &quot;slots&quot;: 6}, {&quot;id&quot;: &quot;b10&quot;, &quot;name&quot;: &quot;핑크빈&quot;, &quot;kind&quot;: &quot;일일&quot;, &quot;level&quot;: 140, &quot;minimum&quot;: 1, &quot;maximum&quot;: 30, &quot;rating&quot;: null, &quot;recommended&quot;: null, &quot;frequency&quot;: &quot;일 1회&quot;, &quot;memo&quot;: &quot;시간의 신전 선행. 최소 1명으로 완화. 최대 인원은 공략 자료 기준.&quot;, &quot;source&quot;: &quot;https://mapleplanet.io/news/updates/767&quot;, &quot;target&quot;: 6, &quot;slots&quot;: 30}], &quot;jobs&quot;: [{&quot;name&quot;: &quot;히어로&quot;, &quot;origin&quot;: &quot;모험가&quot;, &quot;class&quot;: &quot;전사&quot;, &quot;attack&quot;: &quot;물리&quot;, &quot;skills&quot;: &quot;분노&quot;, &quot;note&quot;: &quot;근접 격수&quot;}, {&quot;name&quot;: &quot;팔라딘&quot;, &quot;origin&quot;: &quot;모험가&quot;, &quot;class&quot;: &quot;전사&quot;, &quot;attack&quot;: &quot;물리&quot;, &quot;skills&quot;: &quot;위협&quot;, &quot;note&quot;: &quot;근접 격수. 속성 차지와 보스의 상성 확인&quot;}, {&quot;name&quot;: &quot;다크나이트&quot;, &quot;origin&quot;: &quot;모험가&quot;, &quot;class&quot;: &quot;전사&quot;, &quot;attack&quot;: &quot;물리&quot;, &quot;skills&quot;: &quot;하이퍼 바디&quot;, &quot;note&quot;: &quot;파티 최대 HP·MP 지원&quot;}, {&quot;name&quot;: &quot;아크메이지(불독)&quot;, &quot;origin&quot;: &quot;모험가&quot;, &quot;class&quot;: &quot;마법사&quot;, &quot;attack&quot;: &quot;마법&quot;, &quot;skills&quot;: &quot;—&quot;, &quot;note&quot;: &quot;마법 격수. 요괴 대사 정령 담당 후보&quot;}, {&quot;name&quot;: &quot;아크메이지(썬콜)&quot;, &quot;origin&quot;: &quot;모험가&quot;, &quot;class&quot;: &quot;마법사&quot;, &quot;attack&quot;: &quot;마법&quot;, &quot;skills&quot;: &quot;—&quot;, &quot;note&quot;: &quot;마법 격수. 요괴 대사 정령 담당 후보&quot;}, {&quot;name&quot;: &quot;비숍&quot;, &quot;origin&quot;: &quot;모험가&quot;, &quot;class&quot;: &quot;마법사&quot;, &quot;attack&quot;: &quot;마법&quot;, &quot;skills&quot;: &quot;힐 / 디스펠 / 리저렉션 / 홀리 실드&quot;, &quot;note&quot;: &quot;생존·해제 지원. 홀리 실드 재적용 제한 확인&quot;}, {&quot;name&quot;: &quot;보우마스터&quot;, &quot;origin&quot;: &quot;모험가&quot;, &quot;class&quot;: &quot;궁수&quot;, &quot;attack&quot;: &quot;물리&quot;, &quot;skills&quot;: &quot;샤프 아이즈&quot;, &quot;note&quot;: &quot;원거리 격수 및 샤프 지원&quot;}, {&quot;name&quot;: &quot;신궁&quot;, &quot;origin&quot;: &quot;모험가&quot;, &quot;class&quot;: &quot;궁수&quot;, &quot;attack&quot;: &quot;물리&quot;, &quot;skills&quot;: &quot;샤프 아이즈&quot;, &quot;note&quot;: &quot;원거리 격수 및 샤프 지원&quot;}, {&quot;name&quot;: &quot;나이트로드&quot;, &quot;origin&quot;: &quot;모험가&quot;, &quot;class&quot;: &quot;도적&quot;, &quot;attack&quot;: &quot;물리&quot;, &quot;skills&quot;: &quot;헤이스트&quot;, &quot;note&quot;: &quot;원거리 격수&quot;}, {&quot;name&quot;: &quot;섀도어&quot;, &quot;origin&quot;: &quot;모험가&quot;, &quot;class&quot;: &quot;도적&quot;, &quot;attack&quot;: &quot;물리&quot;, &quot;skills&quot;: &quot;연막탄 / 헤이스트&quot;, &quot;note&quot;: &quot;연막 타이밍 담당 후보&quot;}, {&quot;name&quot;: &quot;바이퍼&quot;, &quot;origin&quot;: &quot;모험가&quot;, &quot;class&quot;: &quot;해적&quot;, &quot;attack&quot;: &quot;물리&quot;, &quot;skills&quot;: &quot;윈드 부스터 / 타임 리프&quot;, &quot;note&quot;: &quot;공속 및 재사용 대기시간 지원&quot;}, {&quot;name&quot;: &quot;캡틴&quot;, &quot;origin&quot;: &quot;모험가&quot;, &quot;class&quot;: &quot;해적&quot;, &quot;attack&quot;: &quot;물리&quot;, &quot;skills&quot;: &quot;—&quot;, &quot;note&quot;: &quot;원거리 격수&quot;}, {&quot;name&quot;: &quot;소울마스터&quot;, &quot;origin&quot;: &quot;시그너스&quot;, &quot;class&quot;: &quot;전사&quot;, &quot;attack&quot;: &quot;물리&quot;, &quot;skills&quot;: &quot;—&quot;, &quot;note&quot;: &quot;근접 격수&quot;}, {&quot;name&quot;: &quot;플레임위자드&quot;, &quot;origin&quot;: &quot;시그너스&quot;, &quot;class&quot;: &quot;마법사&quot;, &quot;attack&quot;: &quot;마법&quot;, &quot;skills&quot;: &quot;—&quot;, &quot;note&quot;: &quot;마법 격수&quot;}, {&quot;name&quot;: &quot;윈드브레이커&quot;, &quot;origin&quot;: &quot;시그너스&quot;, &quot;class&quot;: &quot;궁수&quot;, &quot;attack&quot;: &quot;물리&quot;, &quot;skills&quot;: &quot;—&quot;, &quot;note&quot;: &quot;원거리 격수&quot;}, {&quot;name&quot;: &quot;나이트워커&quot;, &quot;origin&quot;: &quot;시그너스&quot;, &quot;class&quot;: &quot;도적&quot;, &quot;attack&quot;: &quot;물리&quot;, &quot;skills&quot;: &quot;헤이스트&quot;, &quot;note&quot;: &quot;원거리 격수&quot;}, {&quot;name&quot;: &quot;스트라이커&quot;, &quot;origin&quot;: &quot;시그너스&quot;, &quot;class&quot;: &quot;해적&quot;, &quot;attack&quot;: &quot;물리&quot;, &quot;skills&quot;: &quot;윈드 부스터&quot;, &quot;note&quot;: &quot;공속 지원&quot;}, {&quot;name&quot;: &quot;아란&quot;, &quot;origin&quot;: &quot;영웅&quot;, &quot;class&quot;: &quot;전사&quot;, &quot;attack&quot;: &quot;물리&quot;, &quot;skills&quot;: &quot;콤보 배리어&quot;, &quot;note&quot;: &quot;근접 격수 및 생존 지원&quot;}, {&quot;name&quot;: &quot;에반&quot;, &quot;origin&quot;: &quot;영웅&quot;, &quot;class&quot;: &quot;마법사&quot;, &quot;attack&quot;: &quot;마법&quot;, &quot;skills&quot;: &quot;소울 스톤&quot;, &quot;note&quot;: &quot;마법 격수 및 부활 지원&quot;}]};
+const {bosses:defaultBosses,jobs:defaultJobs} = DATA;
+const defaultGuilds = [&#x27;추억&#x27;,&#x27;서포터즈&#x27;,&#x27;은결&#x27;,&#x27;용병&#x27;];
+const unassigned = &#x27;미지정&#x27;;
+const specialNames = new Set([unassigned,&#x27;전체&#x27;]);
+const bossKinds = [&quot;주간&quot;,&quot;일일&quot;,&quot;파티&quot;,&quot;필드&quot;,&quot;길드&quot;,&quot;직접 편성&quot;];
+const roles = [&#x27;공대장&#x27;,&#x27;오더&#x27;,&#x27;격수&#x27;,&#x27;버프&#x27;,&#x27;생존 지원&#x27;,&#x27;해제&#x27;,&#x27;유혹 담당&#x27;,&#x27;정령 담당&#x27;,&#x27;예비&#x27;];
+const prep = [&#x27;미확인&#x27;,&#x27;완료&#x27;,&#x27;불가&#x27;];
+const squads = [1,2,3];
+const runKey = (boss,squad) =&gt; squad===1 ? boss.id : boss.id+&#x27;:&#x27;+squad;
+const STORAGE_KEY = &#x27;mapleplanet-raid-planner-v1&#x27;;
+const $ = selector =&gt; document.querySelector(selector);
+const escape = text =&gt; String(text ?? &#x27;&#x27;).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g, c =&gt; ({&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;,&quot;&#x27;&quot;:&#x27;&amp;#39;&#x27;}[c]));
+const numberIn = (n, min, max) =&gt; Number.isInteger(n) &amp;&amp; n &gt;= min &amp;&amp; n &lt;= max;
+const validPower = value =&gt; Number.isFinite(value) &amp;&amp; value &gt;= 0 &amp;&amp; value &lt;= 999999999;
+const targetMin = boss =&gt; boss.minimum ?? 1;
+const targetMax = boss =&gt; Math.min(boss.maximum ?? boss.slots,boss.slots);
+const fresh = () =&gt; ({version:1, members:[], runs:{}, guilds:defaultGuilds.slice(), jobs:defaultJobs.slice(), bosses:defaultBosses.slice(), selected:defaultBosses[0].id,squad:1});
+const emptySlot = () =&gt; ({member:&#x27;&#x27;,prep:&#x27;미확인&#x27;,role:&#x27;&#x27;});
+const newRun = boss =&gt; ({target:boss.target,time:&#x27;&#x27;,memo:&#x27;&#x27;,title:&#x27;&#x27;,slots:Array.from({length:boss.slots},emptySlot)});
+const clean = (value, max) =&gt; typeof value === &#x27;string&#x27; ? value.trim().slice(0,max) : &#x27;&#x27;;
+const nickKey = name =&gt; name.normalize(&#x27;NFC&#x27;).toLocaleLowerCase(&#x27;ko&#x27;);
+function uniqueCategories(values) {
+  const seen = new Set(specialNames);
+  return values.map(value=&gt;clean(value,30)).filter(name=&gt;{
+    const key=nickKey(name);
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+function customJob(name,attack) {
+  return {name,origin:&#x27;—&#x27;,class:&#x27;—&#x27;,attack:[&#x27;물리&#x27;,&#x27;마법&#x27;].includes(attack)?attack:unassigned,skills:&#x27;—&#x27;,note:&#x27;—&#x27;};
+}
+function normalize(data) {
+  if (!data || data.version !== 1 || !Array.isArray(data.members) || !data.runs || typeof data.runs !== &#x27;object&#x27;) {
+    throw new Error(&#x27;공대 편성 백업 파일 형식을 확인하세요.&#x27;);
+  }
+  const result = fresh();
+  if (Array.isArray(data.guilds)) result.guilds = uniqueCategories(data.guilds);
+  if (Array.isArray(data.jobs)) {
+    const names = uniqueCategories(data.jobs.map(job=&gt;job?.name));
+    result.jobs = names.map(name=&gt;defaultJobs.find(job=&gt;job.name===name) ??
+      customJob(name,data.jobs.find(job=&gt;clean(job?.name,30)===name)?.attack));
+  }
+  const jobNames = new Set(result.jobs.map(job=&gt;job.name));
+  if (Array.isArray(data.bosses)) {
+    const catalogIds = new Set();
+    const catalogNames = new Set();
+    result.bosses = data.bosses.flatMap(entry =&gt; {
+      const id = clean(entry?.id,100);
+      const original = defaultBosses.find(boss=&gt;boss.id===id);
+      const name = original?.name ?? clean(entry?.name,45);
+      const slots = entry?.slots;
+      if (!id || !name || catalogIds.has(id) || catalogNames.has(nickKey(name))) return [];
+      if (!original &amp;&amp; (!id.startsWith(&#x27;custom-&#x27;) || !numberIn(slots,1,30))) return [];
+      catalogIds.add(id);
+      catalogNames.add(nickKey(name));
+      return [original ?? makeBoss(id,name,entry.kind,slots,entry.frequency,entry.memo)];
+    });
+  }
+  result.selected = result.bosses[0]?.id ?? &#x27;&#x27;;
+  const ids = new Set();
+  const names = new Set();
+  for (const entry of data.members) {
+    if (!entry || typeof entry !== &#x27;object&#x27;) continue;
+    const id = clean(entry.id,100), name = clean(entry.name,24);
+    if (!id || !name || ids.has(id) || names.has(nickKey(name))) continue;
+    ids.add(id);
+    names.add(nickKey(name));
+    result.members.push({id,name,job:jobNames.has(entry.job)?entry.job:&#x27;&#x27;,guild:result.guilds.includes(entry.guild)?entry.guild:&#x27;&#x27;,power:validPower(entry.power)?entry.power:null,memo:clean(entry.memo,110)});
+  }
+  for (const boss of result.bosses) {
+    for (const squad of squads) {
+      const key = runKey(boss,squad);
+      const source = data.runs[key];
+      if (!source || typeof source !== &#x27;object&#x27;) continue;
+      const run = newRun(boss);
+      if (numberIn(source.target,targetMin(boss),targetMax(boss))) run.target = source.target;
+      run.time = clean(source.time,55);
+      run.memo = clean(source.memo,155);
+      run.title = clean(source.title,45);
+      run.slots = run.slots.map((_,i) =&gt; {
+        const slot = Array.isArray(source.slots) &amp;&amp; source.slots[i];
+        if (!slot || !ids.has(slot.member)) return emptySlot();
+        return {member:slot.member,prep:prep.includes(slot.prep)?slot.prep:prep[0],role:roles.includes(slot.role)?slot.role:&#x27;&#x27;};
+      });
+      result.runs[key] = run;
+    }
+  }
+  if (squads.includes(data.squad)) result.squad = data.squad;
+  if (result.bosses.some(boss =&gt; boss.id === data.selected)) result.selected = data.selected;
+  return result;
+}
+function makeBoss(id,name,kind,slots,frequency,memo) {
+  return {id,name,kind:bossKinds.includes(kind)?kind:&#x27;직접 편성&#x27;,level:null,minimum:1,maximum:slots,rating:null,
+    recommended:null,frequency:clean(frequency,35)||&#x27;횟수 미지정&#x27;,memo:clean(memo,155),source:null,target:Math.min(slots,6),slots};
+}
+let state = fresh();
+let storageAvailable = true;
+try {
+  const old = localStorage.getItem(STORAGE_KEY);
+  if (old) state = normalize(JSON.parse(old));
+} catch {
+  storageAvailable = false;
+}
+let editing = null;
+let activeView = &#x27;planner&#x27;;
+let toastTimer;
+const fmt = value =&gt; value == null ? &#x27;—&#x27; : new Intl.NumberFormat(&#x27;ko-KR&#x27;,{maximumFractionDigits:18}).format(value);
+const options = (items, selection, placeholder) =&gt; (placeholder == null ? &#x27;&#x27; : &#x27;&lt;option value=&quot;&quot;&gt;&#x27; + escape(placeholder) + &#x27;&lt;/option&gt;&#x27;) +
+  items.map(item =&gt; {
+    const [value,label] = Array.isArray(item) ? item : [item,item];
+    return &#x27;&lt;option value=&quot;&#x27; + escape(value) + &#x27;&quot;&#x27; + (selection === value ? &#x27; selected&#x27; : &#x27;&#x27;) + &#x27;&gt;&#x27; + escape(label) + &#x27;&lt;/option&gt;&#x27;;
+  }).join(&#x27;&#x27;);
+function save() {
+  try { localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); storageAvailable = true; }
+  catch { storageAvailable = false; }
+  $(&#x27;#storage-note&#x27;).textContent = storageAvailable ? &#x27;이 브라우저에 자동 저장 · 보스 정보 2026.12.14 기준&#x27; : &#x27;브라우저 저장을 사용할 수 없습니다. 백업을 내보내세요.&#x27;;
+  return storageAvailable;
+}
+const getRun = (boss,squad=state.squad) =&gt; state.runs[runKey(boss,squad)] ?? newRun(boss);
+const currentBoss = () =&gt; state.bosses.find(boss =&gt; boss.id === state.selected);
+const editRun = (boss,squad=state.squad) =&gt; state.runs[runKey(boss,squad)] ??= newRun(boss);
+const memberMap = () =&gt; new Map(state.members.map(m =&gt; [m.id,m]));
+const titleFor = (boss,run) =&gt; run.title || boss.name;
+const chip = (text,type=&#x27;&#x27;) =&gt; &#x27;&lt;span class=&quot;chip &#x27;+type+&#x27;&quot;&gt;&#x27;+escape(text)+&#x27;&lt;/span&gt;&#x27;;
+function confirmAction(message,action=&#x27;삭제&#x27;) {
+  const dialog = $(&#x27;#confirm-action&#x27;);
+  if (dialog.open) return Promise.resolve(false);
+  $(&#x27;#confirm-message&#x27;).textContent = message;
+  $(&#x27;#confirm-accept&#x27;).textContent = action;
+  dialog.returnValue = &#x27;&#x27;;
+  return new Promise(resolve =&gt; {
+    dialog.addEventListener(&#x27;close&#x27;,()=&gt;resolve(dialog.returnValue===&#x27;apply&#x27;),{once:true});
+    dialog.showModal();
+    dialog.scrollIntoView({block:&#x27;nearest&#x27;});
+  });
+}
+function tell(text) {
+  const toast = $(&#x27;#toast&#x27;);
+  toast.textContent = text;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() =&gt; { toast.hidden = true; },2600);
+}
+function displayView(view) {
+  activeView = view;
+  for (const name of [&#x27;planner&#x27;,&#x27;catalog&#x27;,&#x27;roster&#x27;,&#x27;jobs&#x27;]) {
+    $(&#x27;#&#x27;+name).hidden = name !== view;
+    document.querySelector(&#x27;[data-view=&quot;&#x27;+name+&#x27;&quot;]&#x27;).setAttribute(&#x27;aria-pressed&#x27;,String(name===view));
+  }
+  if (view === &#x27;planner&#x27;) renderPlanner();
+  if (view === &#x27;roster&#x27;) renderRoster();
+  if (view === &#x27;catalog&#x27;) renderCatalog();
+  if (view === &#x27;jobs&#x27;) renderJobs();
+}
+function memberLabel(member) {
+  return member.name+&#x27; [&#x27;+(member.guild||unassigned)+&#x27;]&#x27;;
+}
+function rosterChoices() {
+  return [...state.members].sort((a,b) =&gt; a.name.localeCompare(b.name,&#x27;ko&#x27;)).map(m =&gt; [m.id,memberLabel(m)]);
+}
+function insights(boss,run,members=memberMap()) {
+  const occupied = run.slots.filter(s =&gt; members.has(s.member));
+  const counts = new Map();
+  for (const slot of occupied) counts.set(slot.member, (counts.get(slot.member) ?? 0) + 1);
+  const sharedRaid = {&#x27;노말 요괴 대사&#x27;:&#x27;이지 요괴 대사&#x27;,&#x27;이지 요괴 대사&#x27;:&#x27;노말 요괴 대사&#x27;}[boss.name];
+  const other = state.bosses.find(b =&gt; b.name === sharedRaid);
+  const shared = new Set(other ? squads.flatMap(squad=&gt;getRun(other,squad).slots.map(slot=&gt;slot.member)).filter(Boolean) : []);
+  const rows = run.slots.map(slot =&gt; {
+    const m = members.get(slot.member);
+    if (!m) return {text:&#x27;&#x27;,warn:false,ready:false};
+    if (counts.get(slot.member)&gt;1) return {text:&#x27;중복 배치&#x27;,warn:true,ready:false};
+    if (shared.has(slot.member)) return {text:&#x27;공유 보스 중복&#x27;,warn:true,ready:false};
+    if (slot.prep===&#x27;불가&#x27;) return {text:&#x27;참가 불가&#x27;,warn:true,ready:false};
+    if (slot.prep===&#x27;완료&#x27;) return {text:&#x27;준비 완료&#x27;,warn:false,ready:true};
+    return {text:&#x27;준비 미확인&#x27;,warn:true,ready:false};
+  });
+  const ready = rows.filter(row=&gt;row.ready).length;
+  const missing = Math.max(0,run.target-occupied.length);
+  const magic = run.slots.some((slot,i)=&gt;rows[i].ready &amp;&amp; slot.role===&#x27;정령 담당&#x27; &amp;&amp; state.jobs.find(job=&gt;job.name===members.get(slot.member)?.job)?.attack===&#x27;마법&#x27;);
+  let status = &#x27;편성 확인&#x27;;
+  if (occupied.length&gt;run.target) status = &#x27;목표 초과&#x27;;
+  else if (missing) status = &#x27;모집 중&#x27;;
+  else if (ready&lt;occupied.length) status = &#x27;대원 확인&#x27;;
+  else if (boss.name===&#x27;노말 요괴 대사&#x27; &amp;&amp; !magic) status = &#x27;마법 담당 지정&#x27;;
+  return {rows,ready,count:occupied.length,missing,status};
+}
+function renderList() {
+  const term = $(&#x27;#boss-search&#x27;).value.trim().replace(/\s+/g,&#x27;&#x27;).toLocaleLowerCase(&#x27;ko&#x27;);
+  const filter = $(&#x27;#boss-filter&#x27;).value;
+  const progress = $(&#x27;#progress-filter&#x27;).value;
+  const members = memberMap();
+  const result = state.bosses.filter(b =&gt; {
+    const run = getRun(b);
+    const summary = insights(b,run,members);
+    return (!filter || b.kind===filter) &amp;&amp;
+      (!term || (b.name+run.title).replace(/\s+/g,&#x27;&#x27;).toLocaleLowerCase(&#x27;ko&#x27;).includes(term)) &amp;&amp;
+      (!progress || (progress===&#x27;working&#x27; ? summary.count&gt;0 : summary.missing&gt;0));
+  });
+  $(&#x27;#boss-count&#x27;).textContent = term || filter || progress ? result.length+&#x27;건&#x27; : state.bosses.length+&#x27;개&#x27;;
+  let group = &#x27;&#x27;;
+  const list = $(&#x27;#boss-list&#x27;);
+  const scroll = list.scrollTop;
+  list.innerHTML = result.map(b =&gt; {
+    const run = getRun(b);
+    const summary = insights(b,run,members);
+    const label = group === b.kind ? &#x27;&#x27; : &#x27;&lt;div class=&quot;boss-group&quot;&gt;&#x27;+escape(b.kind)+&#x27;&lt;/div&gt;&#x27;;
+    group = b.kind;
+    return label+&#x27;&lt;button type=&quot;button&quot; class=&quot;boss-button&quot; data-boss=&quot;&#x27;+b.id+&#x27;&quot; aria-current=&quot;&#x27;+(state.selected===b.id)+&#x27;&quot;&gt;&lt;span&gt;&#x27;+
+      escape(titleFor(b,run))+&#x27;&lt;/span&gt;&lt;span class=&quot;boss-count&quot;&gt;&#x27;+summary.count+&#x27; / &#x27;+run.target+&#x27;&lt;/span&gt;&lt;/button&gt;&#x27;;
+  }).join(&#x27;&#x27;) || &#x27;&lt;p class=&quot;empty&quot;&gt;조건에 맞는 보스가 없습니다.&lt;/p&gt;&#x27;;
+  list.scrollTop = scroll;
+}
+function announcement(boss,run,members,summary) {
+  const message = [&#x27;[&#x27;+titleFor(boss,run)+&#x27; &#x27;+state.squad+&#x27;공대] &#x27;+(run.time||&#x27;출발 미정&#x27;),
+    &#x27;배치 &#x27;+summary.count+&#x27; / &#x27;+run.target+&#x27;명&#x27;+(summary.missing?&#x27; · &#x27;+summary.missing+&#x27;명 모집&#x27;:&#x27;&#x27;)];
+  if (boss.level!=null || boss.rating!=null) message.push(
+    [boss.level!=null?&#x27;입장 Lv. &#x27;+boss.level:&#x27;&#x27;,boss.rating!=null?&#x27;입장 레이팅 &#x27;+boss.rating:&#x27;&#x27;].filter(Boolean).join(&#x27; · &#x27;));
+  for (let start=0;start&lt;run.slots.length;start+=6) {
+    const players = run.slots.slice(start,start+6).flatMap(slot =&gt; {
+      const m=members.get(slot.member);
+      return m ? [memberLabel(m)+&#x27; (&#x27;+(m.job||unassigned)+(slot.role?&#x27;, &#x27;+slot.role:&#x27;&#x27;)+&#x27;)&#x27;] : [];
+    });
+    if (players.length) message.push((start/6+1)+&#x27;파티  &#x27;+players.join(&#x27;, &#x27;));
+  }
+  if (run.memo) message.push(run.memo);
+  return message.join(&#x27;\n&#x27;);
+}
+function statsHTML(boss,run,summary) {
+  const stats = [[&#x27;목표 인원&#x27;,run.target],[&#x27;배치 인원&#x27;,summary.count],[&#x27;빈자리&#x27;,summary.missing],[&#x27;준비 확인&#x27;,summary.ready]];
+  return stats.map(([label,value])=&gt;&#x27;&lt;div class=&quot;stat&quot;&gt;&lt;span&gt;&#x27;+label+&#x27;&lt;/span&gt;&lt;strong&gt;&#x27;+value+&#x27;&lt;/strong&gt;&lt;/div&gt;&#x27;).join(&#x27;&#x27;);
+}
+function skillCounts(slots,members) {
+  const names = slots.map(slot=&gt;members.get(slot.member)?.job);
+  const count = (...jobs) =&gt; names.filter(name=&gt;jobs.includes(name)).length;
+  return chip(&#x27;뻥 &#x27;+count(&#x27;다크나이트&#x27;))+chip(&#x27;샤프 &#x27;+count(&#x27;신궁&#x27;,&#x27;보우마스터&#x27;))+chip(&#x27;숍 &#x27;+count(&#x27;비숍&#x27;))+chip(&#x27;윈부 &#x27;+count(&#x27;바이퍼&#x27;,&#x27;스트라이커&#x27;));
+}
+function partyHTML(boss,run,members,summary) {
+  const choices = rosterChoices();
+  return Array.from({length:Math.ceil(run.slots.length/6)},(_,party)=&gt;{
+    const start = party*6;
+    const slots = run.slots.slice(start,start+6);
+    const populated = slots.filter(s=&gt;members.has(s.member)).length;
+    const subtotal = Math.max(0,Math.min(slots.length,run.target-start));
+    if (!subtotal &amp;&amp; !populated) return &#x27;&#x27;;
+    const rows = slots.map((slot,index)=&gt;{
+      if (index&gt;=subtotal &amp;&amp; !slot.member) return &#x27;&#x27;;
+      const i = start+index, m = members.get(slot.member), checked = summary.rows[i];
+      const label = (party+1)+&#x27;파티 &#x27;+(index+1)+&#x27;번&#x27;;
+      const details = m ? &#x27;&lt;strong&gt;&#x27;+escape(m.job||unassigned)+&#x27;&lt;/strong&gt;&#x27;+(m.power!=null?&#x27;스공 &#x27;+fmt(m.power):&#x27;&#x27;) : &#x27;—&#x27;;
+      return &#x27;&lt;tr&gt;&lt;td&gt;&#x27;+(index+1)+&#x27;&lt;/td&gt;&lt;td&gt;&lt;select class=&quot;name-picker&quot; aria-label=&quot;&#x27;+label+&#x27; 닉네임 / 길드&quot; data-slot=&quot;&#x27;+i+&#x27;&quot; data-key=&quot;member&quot;&gt;&#x27;+options(choices,slot.member,&#x27;빈자리&#x27;)+
+        &#x27;&lt;/select&gt;&lt;/td&gt;&lt;td class=&quot;job-detail&quot;&gt;&#x27;+details+&#x27;&lt;/td&gt;&lt;td&gt;&lt;select aria-label=&quot;&#x27;+label+&#x27; 준비&quot; data-slot=&quot;&#x27;+i+&#x27;&quot; data-key=&quot;prep&quot; &#x27;+(m?&#x27;&#x27;:&#x27;disabled&#x27;)+&#x27;&gt;&#x27;+options(prep,slot.prep)+
+        &#x27;&lt;/select&gt;&lt;/td&gt;&lt;td&gt;&lt;select class=&quot;role-picker&quot; aria-label=&quot;&#x27;+label+&#x27; 역할&quot; data-slot=&quot;&#x27;+i+&#x27;&quot; data-key=&quot;role&quot; &#x27;+(m?&#x27;&#x27;:&#x27;disabled&#x27;)+&#x27;&gt;&#x27;+options(roles,slot.role,&#x27;선택&#x27;)+
+        &#x27;&lt;/select&gt;&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;status-text &#x27;+(checked.warn?&#x27;warn&#x27;:&#x27;&#x27;)+&#x27;&quot;&gt;&#x27;+escape(checked.text)+&#x27;&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&#x27;;
+    }).join(&#x27;&#x27;);
+    return &#x27;&lt;section class=&quot;card&quot;&gt;&lt;div class=&quot;party-heading&quot;&gt;&lt;h3&gt;&#x27;+(party+1)+&#x27;파티 &lt;span class=&quot;subtle&quot;&gt;&#x27;+populated+&#x27; / &#x27;+subtotal+&#x27;&lt;/span&gt;&lt;/h3&gt;&lt;div class=&quot;chips&quot; aria-label=&quot;파티 버프&quot;&gt;&#x27;+skillCounts(slots,members)+
+      &#x27;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;table-scroll&quot;&gt;&lt;table class=&quot;party-table&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;자리&lt;/th&gt;&lt;th&gt;닉네임 / 길드&lt;/th&gt;&lt;th&gt;직업 / 스펙&lt;/th&gt;&lt;th&gt;준비&lt;/th&gt;&lt;th&gt;역할&lt;/th&gt;&lt;th&gt;입장 점검&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&#x27;+rows+&#x27;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/section&gt;&#x27;;
+  }).join(&#x27;&#x27;);
+}
+function renderDetail() {
+  const boss = currentBoss();
+  if (!boss) {
+    $(&#x27;#detail&#x27;).innerHTML = &#x27;&lt;section class=&quot;summary card&quot;&gt;&lt;h2&gt;등록된 보스가 없습니다&lt;/h2&gt;&lt;p class=&quot;footnote&quot;&gt;&lt;button class=&quot;btn main&quot; type=&quot;button&quot; data-manage&gt;보스 추가&lt;/button&gt;&lt;/p&gt;&lt;/section&gt;&#x27;;
+    return;
+  }
+  const run = getRun(boss), members = memberMap(), summary = insights(boss,run,members);
+  const conditions = [
+    boss.kind,boss.frequency,boss.level==null?&#x27;&#x27;:&#x27;입장 Lv. &#x27;+boss.level,
+    boss.minimum==null &amp;&amp; boss.maximum==null ? &#x27;&#x27; : &#x27;입장 인원 &#x27;+(boss.minimum??&#x27;미확인&#x27;)+&#x27;~&#x27;+(boss.maximum??&#x27;미확인&#x27;)+&#x27;명&#x27;,
+    boss.rating==null?&#x27;&#x27;:&#x27;레이팅 &#x27;+boss.rating+(boss.recommended?&#x27; / 권장 &#x27;+boss.recommended:&#x27;&#x27;)
+  ].filter(Boolean);
+  const detail = $(&#x27;#detail&#x27;);
+  const partyOffsets = [...detail.querySelectorAll(&#x27;.party-area .table-scroll&#x27;)].map(area=&gt;area.scrollLeft);
+  const selection = runKey(boss,state.squad);
+  const sameBoss = detail.dataset.currentBoss===selection;
+  detail.dataset.currentBoss = selection;
+  detail.innerHTML = &#x27;&lt;section class=&quot;summary card&quot;&gt;&lt;div class=&quot;heading-line&quot;&gt;&lt;h2&gt;&#x27;+escape(titleFor(boss,run))+&#x27;&lt;/h2&gt;&#x27;+
+    chip(summary.status,summary.status===&#x27;편성 확인&#x27;?&#x27;ok&#x27;:summary.status===&#x27;모집 중&#x27;?&#x27;&#x27;:&#x27;warn&#x27;)+&#x27;&lt;/div&gt;&lt;div class=&quot;chips&quot;&gt;&#x27;+conditions.map(condition=&gt;chip(condition)).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;+
+    &#x27;&lt;p class=&quot;rules&quot;&gt;&#x27;+escape(boss.memo)+(boss.source?&#x27; &lt;a href=&quot;&#x27;+escape(boss.source)+&#x27;&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;입장 자료&lt;/a&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;/p&gt;&#x27;+
+    &#x27;&lt;div class=&quot;squad-toolbar&quot;&gt;&lt;div class=&quot;squad-tabs&quot; role=&quot;group&quot; aria-label=&quot;공대 선택&quot;&gt;&#x27;+
+    squads.map(number=&gt;&#x27;&lt;button type=&quot;button&quot; class=&quot;btn small&quot; data-squad=&quot;&#x27;+number+&#x27;&quot; aria-pressed=&quot;&#x27;+
+      (number===state.squad)+&#x27;&quot;&gt;&#x27;+number+&#x27;공대&lt;/button&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;+
+    &#x27;&lt;button type=&quot;button&quot; class=&quot;btn small danger-button&quot; id=&quot;reset-squad&quot; &#x27;+(summary.count?&#x27;&#x27;:&#x27;disabled&#x27;)+&#x27;&gt;인원 초기화&lt;/button&gt;&lt;/div&gt;&#x27;+
+    &#x27;&lt;div id=&quot;stats&quot; class=&quot;stats&quot;&gt;&#x27;+statsHTML(boss,run,summary)+&#x27;&lt;/div&gt;&#x27;+
+    &#x27;&lt;div class=&quot;setup&quot;&gt;&#x27;+
+    &#x27;&lt;label&gt;출발 일정 (한국 시간)&lt;input maxlength=&quot;55&quot; data-setup=&quot;time&quot; value=&quot;&#x27;+escape(run.time)+&#x27;&quot; placeholder=&quot;예: 금요일 22:00&quot;&gt;&lt;/label&gt;&#x27;+
+    &#x27;&lt;label&gt;목표 인원&lt;select data-setup=&quot;target&quot;&gt;&#x27;+options(Array.from({length:targetMax(boss)-targetMin(boss)+1},(_,i)=&gt;{const n=targetMin(boss)+i;return [n,n+&#x27;명&#x27;];}),run.target)+&#x27;&lt;/select&gt;&lt;/label&gt;&#x27;+
+    &#x27;&lt;label&gt;공대 메모&lt;input maxlength=&quot;155&quot; data-setup=&quot;memo&quot; value=&quot;&#x27;+escape(run.memo)+&#x27;&quot; placeholder=&quot;채널, 모집컷, 확인 사항&quot;&gt;&lt;/label&gt;&lt;/div&gt;&lt;/section&gt;&#x27;+
+    (state.members.length?&#x27;&#x27;:&#x27;&lt;p class=&quot;subtle footnote&quot;&gt;대원을 먼저 등록하면 파티 자리에서 닉네임을 선택할 수 있어요.&lt;/p&gt;&#x27;)+
+    &#x27;&lt;div class=&quot;party-area&quot;&gt;&#x27;+partyHTML(boss,run,members,summary)+&#x27;&lt;/div&gt;&#x27;+
+    &#x27;&lt;section class=&quot;preview card&quot;&gt;&lt;div class=&quot;preview-head&quot;&gt;&lt;h3&gt;디스코드 공지&lt;/h3&gt;&lt;button type=&quot;button&quot; id=&quot;copy-announcement&quot; class=&quot;btn main small&quot;&gt;공지 복사&lt;/button&gt;&lt;/div&gt;&#x27;+
+    &#x27;&lt;textarea id=&quot;announcement&quot; aria-label=&quot;디스코드 공지 문구&quot; readonly&gt;&lt;/textarea&gt;&lt;/section&gt;&#x27;;
+  $(&#x27;#announcement&#x27;).value = announcement(boss,run,members,summary);
+  if (sameBoss) detail.querySelectorAll(&#x27;.party-area .table-scroll&#x27;).forEach((area,i)=&gt;{ area.scrollLeft=partyOffsets[i]??0; });
+}
+function renderPlanner() {
+  renderList();
+  renderDetail();
+}
+const bossForm = $(&#x27;#boss-form&#x27;);
+function renderCatalog() {
+  $(&#x27;#catalog-count&#x27;).textContent = state.bosses.length+&#x27;개&#x27;;
+  $(&#x27;#catalog-list&#x27;).innerHTML = state.bosses.map(boss =&gt;
+    &#x27;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;&#x27;+escape(boss.name)+&#x27;&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&#x27;+escape(boss.kind)+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+escape(boss.frequency)+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+fmt(boss.maximum)+&#x27;&lt;/td&gt;&#x27;+
+    &#x27;&lt;td&gt;&lt;button class=&quot;btn small&quot; type=&quot;button&quot; data-boss-delete=&quot;&#x27;+escape(boss.id)+&#x27;&quot; aria-label=&quot;&#x27;+escape(boss.name)+&#x27; 삭제&quot;&gt;삭제&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;&#x27;
+  ).join(&#x27;&#x27;) || &#x27;&lt;tr&gt;&lt;td class=&quot;empty&quot; colspan=&quot;5&quot;&gt;등록한 보스가 없습니다.&lt;/td&gt;&lt;/tr&gt;&#x27;;
+}
+$(&#x27;#manage-bosses&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{displayView(&#x27;catalog&#x27;);bossForm.elements.name.focus();});
+bossForm.elements.name.addEventListener(&#x27;input&#x27;,()=&gt;bossForm.elements.name.setCustomValidity(&#x27;&#x27;));
+bossForm.addEventListener(&#x27;submit&#x27;,e=&gt;{
+  e.preventDefault();
+  const values = new FormData(bossForm);
+  const name = clean(values.get(&#x27;name&#x27;),45), slots = Number(values.get(&#x27;maximum&#x27;));
+  if (!name || state.bosses.some(boss=&gt;nickKey(boss.name)===nickKey(name))) {
+    bossForm.elements.name.setCustomValidity(name?&#x27;이미 등록한 보스입니다.&#x27;:&#x27;보스명을 입력하세요.&#x27;);
+    bossForm.elements.name.reportValidity();
+    return;
+  }
+  if (!numberIn(slots,1,30)) return;
+  const id = &#x27;custom-&#x27;+(globalThis.crypto?.randomUUID?.() ?? Date.now()+&#x27;-&#x27;+Math.random().toString(36).slice(2));
+  state.bosses.push(makeBoss(id,name,values.get(&#x27;kind&#x27;),slots,values.get(&#x27;frequency&#x27;),values.get(&#x27;memo&#x27;)));
+  state.selected = id;
+  save();
+  bossForm.reset();
+  renderCatalog();
+  tell(name+&#x27;을(를) 추가했습니다.&#x27;);
+});
+$(&#x27;#catalog-list&#x27;).addEventListener(&#x27;click&#x27;,async e=&gt;{
+  const id = e.target.closest(&#x27;[data-boss-delete]&#x27;)?.dataset.bossDelete;
+  const boss = state.bosses.find(item=&gt;item.id===id);
+  if (!boss || !await confirmAction(boss.name+&#x27;을(를) 삭제할까요? 이 보스의 1·2·3공대 편성도 삭제됩니다.&#x27;)) return;
+  state.bosses = state.bosses.filter(item=&gt;item.id!==id);
+  for (const squad of squads) delete state.runs[runKey(boss,squad)];
+  if (state.selected===id) state.selected = state.bosses[0]?.id ?? &#x27;&#x27;;
+  save();
+  renderCatalog();
+  tell(&#x27;보스를 삭제했습니다.&#x27;);
+});
+const form = $(&#x27;#member-form&#x27;);
+const rosterField = name =&gt; form.elements.namedItem(name);
+
+function clearMemberMessage() {
+  $(&#x27;#member-message&#x27;).hidden = true;
+  for (const field of form.querySelectorAll(&#x27;[aria-invalid]&#x27;)) {
+    field.removeAttribute(&#x27;aria-invalid&#x27;);
+    field.removeAttribute(&#x27;aria-describedby&#x27;);
+  }
+}
+function memberMessage(text, invalidField = null) {
+  clearMemberMessage();
+  const message = $(&#x27;#member-message&#x27;);
+  message.textContent = text;
+  message.dataset.error = String(Boolean(invalidField));
+  message.hidden = false;
+  if (!invalidField) return;
+  invalidField.setAttribute(&#x27;aria-invalid&#x27;,&#x27;true&#x27;);
+  invalidField.setAttribute(&#x27;aria-describedby&#x27;,&#x27;member-message&#x27;);
+  invalidField.focus();
+}
+function parsePower(value) {
+  const text = value.trim().replace(/[\s,]/g,&#x27;&#x27;);
+  if (!text) return null;
+  const parsed = /^((?:\d+(?:\.\d*)?|\.\d+))(만)?$/.exec(text);
+  if (!parsed) return NaN;
+  return Number(parsed[1]+(parsed[2]?&#x27;e4&#x27;:&#x27;&#x27;));
+}
+function newId() {
+  try {
+    if (typeof globalThis.crypto?.randomUUID === &#x27;function&#x27;) return globalThis.crypto.randomUUID();
+  } catch {}
+  return Date.now()+&#x27;-&#x27;+Math.random().toString(36).slice(2);
+}
+function resetForm() {
+  editing = null;
+  form.reset();
+  clearMemberMessage();
+  $(&#x27;#cancel-edit&#x27;).hidden = true;
+  $(&#x27;#submit-member&#x27;).textContent = &#x27;대원 추가&#x27;;
+}
+let guildFilter = &#x27;전체&#x27;;
+let jobFilter = &#x27;전체&#x27;;
+const jobNames = () =&gt; state.jobs.map(job=&gt;job.name);
+function updateRosterOptions() {
+  for (const [field,names] of [[&#x27;guild&#x27;,state.guilds],[&#x27;job&#x27;,jobNames()]]) {
+    const select = rosterField(field);
+    select.innerHTML = options(names,select.value,&#x27;미지정&#x27;);
+  }
+  if (![...state.guilds,unassigned,&#x27;전체&#x27;].includes(guildFilter)) guildFilter = &#x27;전체&#x27;;
+  if (![...jobNames(),unassigned,&#x27;전체&#x27;].includes(jobFilter)) jobFilter = &#x27;전체&#x27;;
+  $(&#x27;#guild-filter&#x27;).innerHTML = options([&#x27;전체&#x27;,...state.guilds,unassigned],guildFilter);
+  $(&#x27;#job-filter&#x27;).innerHTML = options([&#x27;전체&#x27;,...jobNames(),unassigned],jobFilter);
+}
+function renderRoster() {
+  updateRosterOptions();
+  const matching = state.members.filter(m=&gt;(guildFilter===&#x27;전체&#x27;||(m.guild||unassigned)===guildFilter)
+    &amp;&amp; (jobFilter===&#x27;전체&#x27;||(m.job||unassigned)===jobFilter));
+  $(&#x27;#member-count&#x27;).textContent = matching.length===state.members.length?matching.length+&#x27;명&#x27;:matching.length+&#x27; / &#x27;+state.members.length+&#x27;명&#x27;;
+  const rows = new Map();
+  for (const m of [...matching].sort((a,b)=&gt;a.name.localeCompare(b.name,&#x27;ko&#x27;))) {
+    const group = m.guild || unassigned;
+    if (!rows.has(group)) rows.set(group,[]);
+    rows.get(group).push(&#x27;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;&#x27;+escape(m.name)+&#x27;&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&#x27;+escape(group)+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+escape(m.job||unassigned)+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+fmt(m.power)+
+      &#x27;&lt;/td&gt;&lt;td&gt;&#x27;+escape(m.memo||&#x27;—&#x27;)+&#x27;&lt;/td&gt;&lt;td&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button type=&quot;button&quot; data-member-edit=&quot;&#x27;+escape(m.id)+&#x27;&quot; class=&quot;btn small&quot;&gt;수정&lt;/button&gt;&#x27;+
+      &#x27;&lt;button type=&quot;button&quot; data-member-delete=&quot;&#x27;+escape(m.id)+&#x27;&quot; class=&quot;btn small&quot;&gt;삭제&lt;/button&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&#x27;);
+  }
+  $(&#x27;#member-list&#x27;).innerHTML = [...state.guilds,unassigned].filter(group=&gt;rows.has(group)).map(group=&gt;{
+    const members=rows.get(group);
+    return &#x27;&lt;tr class=&quot;group-row&quot;&gt;&lt;th colspan=&quot;6&quot;&gt;&#x27;+escape(group)+&#x27; · &#x27;+members.length+&#x27;명&lt;/th&gt;&lt;/tr&gt;&#x27;+members.join(&#x27;&#x27;);
+  }).join(&#x27;&#x27;) || &#x27;&lt;tr&gt;&lt;td class=&quot;empty&quot; colspan=&quot;6&quot;&gt;&#x27;+(state.members.length?&#x27;조건에 맞는 대원이 없습니다.&#x27;:&#x27;등록한 대원이 없습니다.&#x27;)+&#x27;&lt;/td&gt;&lt;/tr&gt;&#x27;;
+  $(&#x27;#guild-list&#x27;).innerHTML = state.guilds.map(name=&gt;&#x27;&lt;span class=&quot;chip&quot;&gt;&#x27;+escape(name)+
+    &#x27;&lt;button type=&quot;button&quot; class=&quot;btn small&quot; data-category-delete=&quot;&#x27;+escape(name)+&#x27;&quot; aria-label=&quot;&#x27;+escape(name)+&#x27; 길드 삭제&quot;&gt;삭제&lt;/button&gt;&lt;/span&gt;&#x27;).join(&#x27;&#x27;);
+}
+function renderJobs() {
+  $(&#x27;#job-count&#x27;).textContent=state.jobs.length+&#x27;종&#x27;;
+  $(&#x27;#job-list&#x27;).innerHTML = state.jobs.map(j=&gt;&#x27;&lt;tr&gt;&#x27;+[j.name,j.origin,j.class,j.attack,j.skills,j.note].map(v=&gt;&#x27;&lt;td&gt;&#x27;+escape(v)+&#x27;&lt;/td&gt;&#x27;).join(&#x27;&#x27;)+
+    &#x27;&lt;td&gt;&lt;button type=&quot;button&quot; class=&quot;btn small&quot; data-category-delete=&quot;&#x27;+escape(j.name)+&#x27;&quot; aria-label=&quot;&#x27;+escape(j.name)+&#x27; 직업 삭제&quot;&gt;삭제&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;&#x27;).join(&#x27;&#x27;) ||
+    &#x27;&lt;tr&gt;&lt;td class=&quot;empty&quot; colspan=&quot;7&quot;&gt;등록한 직업이 없습니다.&lt;/td&gt;&lt;/tr&gt;&#x27;;
+}
+function bindCategories(kind) {
+  const isGuild = kind===&#x27;guild&#x27;;
+  const type = isGuild?&#x27;길드&#x27;:&#x27;직업&#x27;;
+  const refresh = isGuild?renderRoster:renderJobs;
+  const categoryForm = $(&#x27;#&#x27;+kind+&#x27;-form&#x27;);
+  const category = categoryForm.elements.namedItem(&#x27;category&#x27;);
+  category.addEventListener(&#x27;input&#x27;,()=&gt;category.setCustomValidity(&#x27;&#x27;));
+  categoryForm.addEventListener(&#x27;submit&#x27;,event=&gt;{
+    event.preventDefault();
+    const name = clean(category.value,30);
+    const existing = isGuild?state.guilds:jobNames();
+    if (!name || specialNames.has(name) || existing.some(item=&gt;nickKey(item)===nickKey(name))) {
+      category.setCustomValidity(name?&#x27;이미 사용 중이거나 지정할 수 없는 이름입니다.&#x27;:type+&#x27; 이름을 입력해 주세요.&#x27;);
+      category.reportValidity();
+      return;
+    }
+    if (isGuild) state.guilds.push(name);
+    else state.jobs.push(defaultJobs.find(job=&gt;job.name===name)??customJob(name,categoryForm.elements.namedItem(&#x27;attack&#x27;).value));
+    save();
+    categoryForm.reset();
+    refresh();
+    tell(name+&#x27; &#x27;+type+&#x27;을(를) 추가했습니다.&#x27;);
+  });
+  $(&#x27;#&#x27;+kind+&#x27;-list&#x27;).addEventListener(&#x27;click&#x27;,async event=&gt;{
+    const name=event.target.closest(&#x27;[data-category-delete]&#x27;)?.dataset.categoryDelete;
+    if (!name || !await confirmAction(name+&#x27; &#x27;+type+&#x27;을(를) 삭제할까요? 해당 분류의 대원은 미지정으로 이동합니다.&#x27;)) return;
+    if (isGuild) state.guilds=state.guilds.filter(item=&gt;item!==name);
+    else state.jobs=state.jobs.filter(item=&gt;item.name!==name);
+    for (const member of state.members) if (member[kind]===name) member[kind]=&#x27;&#x27;;
+    save();
+    refresh();
+    tell(type+&#x27;을(를) 삭제했습니다.&#x27;);
+  });
+}
+bindCategories(&#x27;guild&#x27;);
+bindCategories(&#x27;job&#x27;);
+$(&#x27;#guild-filter&#x27;).addEventListener(&#x27;change&#x27;,event=&gt;{guildFilter=event.target.value;renderRoster();});
+$(&#x27;#job-filter&#x27;).addEventListener(&#x27;change&#x27;,event=&gt;{jobFilter=event.target.value;renderRoster();});
+$(&#x27;#boss-filter&#x27;).insertAdjacentHTML(&#x27;beforeend&#x27;,options(bossKinds,&#x27;&#x27;));
+document.querySelector(&#x27;.tabs&#x27;).addEventListener(&#x27;click&#x27;,e=&gt;{
+  const tab = e.target.closest(&#x27;[data-view]&#x27;);
+  if (tab) displayView(tab.dataset.view);
+});
+$(&#x27;#add-member&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{resetForm();displayView(&#x27;roster&#x27;);rosterField(&#x27;name&#x27;).focus();});
+$(&#x27;#cancel-edit&#x27;).addEventListener(&#x27;click&#x27;,resetForm);
+form.addEventListener(&#x27;input&#x27;,clearMemberMessage);
+form.addEventListener(&#x27;change&#x27;,clearMemberMessage);
+form.addEventListener(&#x27;submit&#x27;,e=&gt;{
+  e.preventDefault();
+  const values = new FormData(form);
+  const name = clean(values.get(&#x27;name&#x27;),24);
+  if (!name) return memberMessage(&#x27;캐릭터 닉네임을 입력해 주세요.&#x27;,rosterField(&#x27;name&#x27;));
+  if (state.members.some(m=&gt;m.id!==editing &amp;&amp; nickKey(m.name)===nickKey(name))) {
+    return memberMessage(&#x27;이미 등록한 닉네임입니다. 기존 대원은 명단에서 수정할 수 있어요.&#x27;,rosterField(&#x27;name&#x27;));
+  }
+  const job = values.get(&#x27;job&#x27;);
+  if (job &amp;&amp; !jobNames().includes(job)) return memberMessage(&#x27;직업을 다시 선택해 주세요.&#x27;,rosterField(&#x27;job&#x27;));
+  const guild = values.get(&#x27;guild&#x27;);
+  const power = parsePower(String(values.get(&#x27;power&#x27;) ?? &#x27;&#x27;));
+  if (power !== null &amp;&amp; !validPower(power)) {
+    return memberMessage(&#x27;스공은 비워 두거나 12.5, 120,000, 12.5만처럼 입력해 주세요.&#x27;,rosterField(&#x27;power&#x27;));
+  }
+  const id = editing || newId();
+  const member = {id,name,job,guild:state.guilds.includes(guild)?guild:&#x27;&#x27;,power,memo:clean(values.get(&#x27;memo&#x27;),110)};
+  if (editing) state.members[state.members.findIndex(m=&gt;m.id===editing)] = member;
+  else state.members.push(member);
+  save();
+  if (guildFilter!==&#x27;전체&#x27; &amp;&amp; guildFilter!==(member.guild||unassigned)) guildFilter=&#x27;전체&#x27;;
+  if (jobFilter!==&#x27;전체&#x27; &amp;&amp; jobFilter!==(member.job||unassigned)) jobFilter=&#x27;전체&#x27;;
+  resetForm();
+  renderRoster();
+  memberMessage(name+&#x27; 대원을 저장했습니다. 현재 &#x27;+state.members.length+&#x27;명&#x27;);
+  rosterField(&#x27;name&#x27;).focus();
+});
+$(&#x27;#member-list&#x27;).addEventListener(&#x27;click&#x27;,async e=&gt;{
+  const button = e.target.closest(&#x27;button&#x27;);
+  if (!button) return;
+  const id = button.dataset.memberEdit || button.dataset.memberDelete;
+  const member = state.members.find(m=&gt;m.id===id);
+  if (!member) return;
+  if (button.dataset.memberEdit) {
+    editing = id;
+    clearMemberMessage();
+    for (const key of [&#x27;name&#x27;,&#x27;guild&#x27;,&#x27;job&#x27;,&#x27;power&#x27;,&#x27;memo&#x27;]) rosterField(key).value = member[key] ?? &#x27;&#x27;;
+    $(&#x27;#cancel-edit&#x27;).hidden = false;
+    $(&#x27;#submit-member&#x27;).textContent = &#x27;수정 저장&#x27;;
+    rosterField(&#x27;name&#x27;).focus();
+    return;
+  }
+  if (!await confirmAction(member.name+&#x27; 대원을 삭제할까요? 이 대원이 배치된 공대 자리도 비워집니다.&#x27;)) return;
+  state.members = state.members.filter(m=&gt;m.id!==id);
+  for (const run of Object.values(state.runs)) run.slots=run.slots.map(slot=&gt;slot.member===id?emptySlot():slot);
+  if (editing===id) resetForm();
+  const persisted = save();
+  renderRoster();
+  tell(persisted?&#x27;대원을 삭제했습니다.&#x27;:&#x27;명단에서 삭제했지만 브라우저에 저장하지 못했습니다.&#x27;);
+});
+for (const selector of [&#x27;#boss-search&#x27;,&#x27;#boss-filter&#x27;,&#x27;#progress-filter&#x27;]) $(selector).addEventListener(selector===&#x27;#boss-search&#x27;?&#x27;input&#x27;:&#x27;change&#x27;,renderList);
+$(&#x27;#boss-list&#x27;).addEventListener(&#x27;click&#x27;,e=&gt;{
+  const button = e.target.closest(&#x27;[data-boss]&#x27;);
+  if (!button) return;
+  state.selected = button.dataset.boss;
+  save();
+  renderPlanner();
+  $(&#x27;#boss-list&#x27;).querySelector(&#x27;[aria-current=true]&#x27;)?.focus({preventScroll:true});
+});
+$(&#x27;#detail&#x27;).addEventListener(&#x27;input&#x27;,e=&gt;{
+  const field = e.target;
+  if (!field.dataset.setup || field.dataset.setup===&#x27;target&#x27;) return;
+  const boss = currentBoss(),run = editRun(boss);
+  run[field.dataset.setup] = field.value;
+  save();
+  const members = memberMap(), summary = insights(boss,run,members);
+  $(&#x27;#announcement&#x27;).value = announcement(boss,run,members,summary);
+  if (field.dataset.setup===&#x27;title&#x27;) {
+    $(&#x27;#detail h2&#x27;).textContent = titleFor(boss,run);
+    renderList();
+  }
+});
+$(&#x27;#detail&#x27;).addEventListener(&#x27;change&#x27;,e=&gt;{
+  const field = e.target;
+  if (field.dataset.setup!==&#x27;target&#x27; &amp;&amp; field.dataset.slot==null) return;
+  const run = editRun(currentBoss());
+  if (field.dataset.setup===&#x27;target&#x27;) run.target=Number(field.value);
+  else {
+    const index = Number(field.dataset.slot), key = field.dataset.key;
+    if (key===&#x27;member&#x27;) run.slots[index]={...emptySlot(),member:field.value};
+    else run.slots[index][key]=field.value;
+  }
+  save();
+  renderPlanner();
+  const replacement = field.dataset.slot==null ? $(&#x27;[data-setup=&quot;target&quot;]&#x27;) :
+    $(&#x27;#detail&#x27;).querySelector(&#x27;[data-slot=&quot;&#x27;+field.dataset.slot+&#x27;&quot;][data-key=&quot;&#x27;+field.dataset.key+&#x27;&quot;]&#x27;);
+  replacement?.focus({preventScroll:true});
+});
+$(&#x27;#detail&#x27;).addEventListener(&#x27;click&#x27;,async e=&gt;{
+  if (e.target.closest(&#x27;[data-manage]&#x27;)) { displayView(&#x27;catalog&#x27;); bossForm.elements.name.focus(); return; }
+  const squadButton = e.target.closest(&#x27;[data-squad]&#x27;);
+  if (squadButton) {
+    const selected = Number(squadButton.dataset.squad);
+    if (selected===state.squad) return;
+    state.squad = selected;
+    save();
+    renderPlanner();
+    $(&#x27;#detail [aria-pressed=true]&#x27;)?.focus({preventScroll:true});
+    return;
+  }
+  if (e.target.closest(&#x27;#reset-squad&#x27;)) {
+    const boss=currentBoss(), squad=state.squad, run=getRun(boss,squad);
+    if (!run.slots.some(slot=&gt;slot.member)) return;
+    if (!await confirmAction(boss.name+&#x27; &#x27;+squad+&#x27;공대에서 배치된 인원을 모두 비울까요? 대원 명단과 출발 일정은 유지됩니다.&#x27;,&#x27;인원 초기화&#x27;)) return;
+    editRun(boss,squad).slots=Array.from({length:boss.slots},emptySlot);
+    const persisted = save();
+    renderPlanner();
+    tell(persisted?squad+&#x27;공대의 인원 배치를 초기화했습니다.&#x27;:&#x27;인원 배치를 비웠지만 브라우저에 저장하지 못했습니다.&#x27;);
+    return;
+  }
+  if (!e.target.closest(&#x27;#copy-announcement&#x27;)) return;
+  const box = $(&#x27;#announcement&#x27;);
+  try {
+    await navigator.clipboard.writeText(box.value);
+    tell(&#x27;디스코드 공지를 복사했습니다.&#x27;);
+  } catch {
+    box.focus();
+    box.select();
+    let copied = false;
+    try { copied = document.execCommand(&#x27;copy&#x27;); } catch {}
+    tell(copied?&#x27;디스코드 공지를 복사했습니다.&#x27;:&#x27;공지 문구를 선택했습니다. Ctrl+C로 복사하세요.&#x27;);
+  }
+});
+$(&#x27;#export-data&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{
+  const blob = new Blob([JSON.stringify(state,null,2)],{type:&#x27;application/json&#x27;});
+  const link = document.createElement(&#x27;a&#x27;);
+  link.href = URL.createObjectURL(blob);
+  link.download = &#x27;메이플플래닛_공대백업.json&#x27;;
+  link.click();
+  setTimeout(()=&gt;URL.revokeObjectURL(link.href),1000);
+});
+$(&#x27;#import-data&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;$(&#x27;#backup-file&#x27;).click());
+$(&#x27;#backup-file&#x27;).addEventListener(&#x27;change&#x27;,async e=&gt;{
+  try {
+    const file=e.target.files[0];
+    if (!file) return;
+    if (file.size&gt;5_000_000) throw new Error(&#x27;백업 파일 크기를 확인하세요.&#x27;);
+    const restored=normalize(JSON.parse(await file.text()));
+    if ((state.members.length || Object.keys(state.runs).length) &amp;&amp; !await confirmAction(&#x27;현재 대원 명단과 편성을 백업 내용으로 바꿀까요?&#x27;,&#x27;불러오기&#x27;)) return;
+    state=restored;
+    resetForm();
+    save();
+    displayView(activeView);
+    tell(&#x27;백업을 불러왔습니다.&#x27;);
+  } catch(error) {
+    tell(error instanceof SyntaxError?&#x27;백업 파일 형식을 확인하세요.&#x27;:error.message);
+  } finally { e.target.value=&#x27;&#x27;; }
+});
+renderPlanner();
+$(&#x27;#startup-note&#x27;).hidden = true;
+if (!storageAvailable) $(&#x27;#storage-note&#x27;).textContent=&#x27;브라우저 저장을 사용할 수 없습니다. 백업을 내보내세요.&#x27;;
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" title="기존 메이플플래닛 공대 편성표"></iframe>
         </section>
 
         <!-- ================= 타이머 탭 ================= -->
