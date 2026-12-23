@@ -83,7 +83,7 @@
 
     <main class="max-w-[1200px] mx-auto p-4 py-8">
         <div class="mb-5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-zinc-300">
-            <span>이 브라우저에 편성과 기록을 저장합니다.</span>
+            <span>보스 공대 편성과 보스 공략은 이 브라우저에 저장합니다.</span>
             <span id="save-status" role="status"></span>
         </div>
         
@@ -1129,6 +1129,10 @@ if (!storageAvailable) $(&#x27;#storage-note&#x27;).textContent=&#x27;브라우�
         <!-- ================= 길드원 관리 탭 ================= -->
         <section id="member-section" class="hidden max-w-5xl mx-auto space-y-8">
             <div id="member-content" class="space-y-8">
+                <div class="flex flex-wrap items-center gap-3 p-4 rounded-xl bg-[#242427] border border-zinc-700">
+                    <span id="guild-sync-status" role="status">공유 명단에 연결하는 중입니다.</span>
+                    <button type="button" id="guild-local-import" class="hidden bg-zinc-700 text-white px-3 py-2 rounded font-bold disabled:opacity-50" onclick="importGuildMembers()">이 기기 명단 합치기</button>
+                </div>
                 <div class="flex justify-between items-center bg-[#242427] border border-zinc-700 p-4 rounded-xl shadow-lg">
                     <button onclick="changeMonth(-1)" class="bg-zinc-700 hover:bg-zinc-600 text-white px-5 py-2 rounded font-bold transition-colors shadow">◀ 이전 달</button>
                     <h2 class="text-2xl font-black text-white tracking-widest" id="month-display"></h2>
@@ -1143,8 +1147,8 @@ if (!storageAvailable) $(&#x27;#storage-note&#x27;).textContent=&#x27;브라우�
                             <option value="admin">🛡️ 운영진</option>
                             <option value="master">👑 길드장</option>
                         </select>
-                        <input type="text" id="new-member-input" placeholder="추가할 길드원 닉네임 입력 (Enter로 추가)" class="flex-1 bg-[#1a1a1c] border border-zinc-600 text-white p-3 rounded outline-none focus:border-[#5b66f5]" onkeypress="if(event.key==='Enter') addGuildMember()">
-                        <button onclick="addGuildMember()" class="bg-[#5b66f5] hover:bg-[#4f58d9] text-white px-6 py-3 rounded font-bold transition-colors shadow-lg">인원 추가</button>
+                        <input type="text" id="new-member-input" placeholder="추가할 길드원 닉네임 입력 (Enter로 추가)" class="flex-1 bg-[#1a1a1c] border border-zinc-600 text-white p-3 rounded outline-none focus:border-[#5b66f5]" maxlength="60" onkeydown="if(event.key==='Enter' && !event.isComposing && event.keyCode !== 229) addGuildMember()">
+                        <button id="guild-add-button" type="button" disabled onclick="addGuildMember()" class="bg-[#5b66f5] hover:bg-[#4f58d9] text-white px-6 py-3 rounded font-bold transition-colors shadow-lg">인원 추가</button>
                     </div>
                     <div id="member-add-error" class="text-red-400 text-sm font-bold mb-4 hidden bg-red-500/10 border border-red-500/20 p-2 rounded text-center"></div>
 
@@ -2005,90 +2009,160 @@ if (!storageAvailable) $(&#x27;#storage-note&#x27;).textContent=&#x27;브라우�
         const currentDate = Object.fromEntries(koreaDate.formatToParts(new Date()).map(({type,value})=>[type,value]));
         window.activeYear = Number(currentDate.year);
         window.activeMonth = Number(currentDate.month);
-        window.guildDataByMonth = localData(siteStorage.members, {}, isRecord);
+        const localGuildBackup = normalizeGuildMonths(localData(siteStorage.members, {}, isRecord));
+        window.guildDataByMonth = localGuildBackup;
         window.bossPosts = localData(siteStorage.guide, [], Array.isArray);
         window.saveBossData = () => persistLocal(siteStorage.guide, window.bossPosts);
-        window.saveGuildData = () => persistLocal(siteStorage.members, window.guildDataByMonth);
 
         window.getActiveKey = function() {
             return `${window.activeYear}-${window.activeMonth}`;
         };
 
-        window.ensureMonthData = function() {
-            const key = window.getActiveKey();
-            if (!window.guildDataByMonth[key]) {
-                window.guildDataByMonth[key] = [];
+        function normalizeGuildMonths(data) {
+            if (!isRecord(data)) return {};
+            const validMonths = Object.entries(data).filter(([key, members]) =>
+                /^\d{4}-(?:[1-9]|1[0-2])$/.test(key) && Array.isArray(members)
+            );
+            return Object.fromEntries(validMonths.map(([key, members]) => [key,
+                members.filter(member => isRecord(member) &&
+                    typeof member.id === 'string' && typeof member.name === 'string' && member.name.trim()
+                ).map(member => ({
+                    id: member.id,
+                    name: member.name.trim(),
+                    role: ['master', 'admin'].includes(member.role) ? member.role : 'member',
+                    isVerified: member.isVerified === true
+                }))
+            ]));
+        }
+
+        const guildStatus = document.getElementById('guild-sync-status');
+        const guildAddButton = document.getElementById('guild-add-button');
+        const guildImportButton = document.getElementById('guild-local-import');
+        const localGuildMembersExist = Object.values(localGuildBackup).some(members => members.length);
+        guildImportButton.classList.toggle('hidden', !localGuildMembersExist);
+        let guildCloudWrite = null;
+        let guildOnline = false;
+        let guildWritePending = false;
+        let displayedLocalBackup = true;
+
+        function updateGuildControls() {
+            const disabled = !guildOnline || guildWritePending;
+            guildAddButton.disabled = disabled;
+            guildImportButton.disabled = disabled;
+            for (const button of document.querySelectorAll('[data-guild-delete]')) {
+                button.disabled = disabled;
             }
+        }
+        updateGuildControls();
+
+        window.setGuildConnection = function(months, online, message) {
+            guildOnline = online;
+            if (months !== null) {
+                displayedLocalBackup = false;
+                window.guildDataByMonth = normalizeGuildMonths(months);
+                window.renderGuildMembers();
+            }
+            if (!guildWritePending) {
+                const localMessage = displayedLocalBackup && localGuildMembersExist && !online
+                    ? ' 이 기기에 저장된 명단을 표시하고 있습니다.'
+                    : '';
+                guildStatus.textContent = message + localMessage;
+            }
+            updateGuildControls();
         };
+
+        window.setGuildCloudWrite = function(write) {
+            guildCloudWrite = write;
+        };
+
+        async function saveGuildChange(change, successMessage) {
+            if (!guildOnline || !guildCloudWrite || guildWritePending) return false;
+            guildWritePending = true;
+            updateGuildControls();
+            guildStatus.textContent = '공유 명단에 저장하는 중입니다.';
+            try {
+                await guildCloudWrite(change);
+                guildStatus.textContent = successMessage;
+                return true;
+            } catch (error) {
+                guildStatus.textContent = error.message === 'duplicate-guild-member'
+                    ? '이미 등록된 길드원 닉네임입니다.'
+                    : '공유 명단 저장에 실패했습니다. 연결 상태를 확인한 뒤 다시 시도해 주세요.';
+                return false;
+            } finally {
+                guildWritePending = false;
+                updateGuildControls();
+            }
+        }
 
         window.changeMonth = function(offset) {
             const currentKey = window.getActiveKey();
             window.activeMonth += offset;
             if (window.activeMonth > 12) { window.activeMonth = 1; window.activeYear++; }
             if (window.activeMonth < 1) { window.activeMonth = 12; window.activeYear--; }
-            
             const newKey = window.getActiveKey();
-            
-            if (!Object.hasOwn(window.guildDataByMonth,newKey)) {
-                const previousData = window.guildDataByMonth[currentKey] || [];
-                
-                if (previousData.length > 0) {
-                    window.guildDataByMonth[newKey] = previousData.map(member => ({
-                        ...member,
-                        isVerified: false 
-                    }));
-                    window.saveGuildData();
-                } else if (!window.guildDataByMonth[newKey]) {
-                    window.guildDataByMonth[newKey] = [];
-                }
-            }
-            
-            document.getElementById('month-display').innerText = `${window.activeYear}년 ${window.activeMonth}월`;
+            document.getElementById('month-display').textContent = `${window.activeYear}년 ${window.activeMonth}월`;
             window.renderGuildMembers();
+            if (!Object.hasOwn(window.guildDataByMonth, newKey) && window.guildDataByMonth[currentKey]?.length) {
+                saveGuildChange(months => {
+                    if (Object.hasOwn(months, newKey) || !months[currentKey]?.length) return false;
+                    months[newKey] = months[currentKey].map(member => ({...member, isVerified: false}));
+                    return true;
+                }, '공유 명단에 저장했습니다.');
+            }
         };
 
-        window.addGuildMember = function() {
+        window.addGuildMember = async function() {
+            const key = window.getActiveKey();
             const input = document.getElementById('new-member-input');
-            const roleSelect = document.getElementById('new-member-role');
             const name = input.value.trim();
-            const role = roleSelect.value;
             if (!name) return;
-            
-            window.ensureMonthData();
-            const activeData = window.guildDataByMonth[window.getActiveKey()];
-
-            if (activeData.find(m => m.name === name)) {
-                const errEl = document.getElementById('member-add-error');
-                if(errEl) {
-                    errEl.innerText = "이미 등록된 길드원 닉네임입니다.";
-                    errEl.classList.remove('hidden');
-                    setTimeout(() => errEl.classList.add('hidden'), 3000);
-                }
-                return;
-            }
-
-            activeData.push({
-                id: 'guild_m_' + Date.now(),
-                name: name,
-                role: role,
-                isVerified: false
-            });
-            
-            window.saveGuildData(); 
-            input.value = '';
-            window.renderGuildMembers();
+            const role = document.getElementById('new-member-role').value;
+            const newMember = {id: 'guild_m_' + crypto.randomUUID(), name, role, isVerified: false};
+            const saved = await saveGuildChange(months => {
+                const members = months[key] || [];
+                if (members.some(member => member.name === name)) throw new Error('duplicate-guild-member');
+                months[key] = [...members, newMember];
+                return true;
+            }, '길드원을 추가했습니다.');
+            if (saved && input.value.trim() === name) input.value = '';
         };
 
         window.removeGuildMember = function(id) {
             const key = window.getActiveKey();
-            window.guildDataByMonth[key] = window.guildDataByMonth[key].filter(m => m.id !== id);
-            window.saveGuildData(); 
-            window.renderGuildMembers();
+            saveGuildChange(months => {
+                const members = months[key] || [];
+                const remaining = members.filter(member => member.id !== id);
+                if (members.length === remaining.length) return false;
+                months[key] = remaining;
+                return true;
+            }, '길드원을 삭제했습니다.');
+        };
+
+        window.importGuildMembers = function() {
+            if (!confirm('이 기기에만 저장된 길드원을 월별 공유 명단에 추가할까요? 같은 달에 같은 닉네임이 있으면 공유 명단의 직책과 인증 상태를 사용합니다.')) return;
+            saveGuildChange(months => {
+                let changed = false;
+                for (const [key, localMembers] of Object.entries(localGuildBackup)) {
+                    const members = [...(months[key] || [])];
+                    const names = new Set(members.map(member => member.name));
+                    const ids = new Set(members.map(member => member.id));
+                    for (const localMember of localMembers) {
+                        if (names.has(localMember.name)) continue;
+                        const id = ids.has(localMember.id) ? 'guild_m_' + crypto.randomUUID() : localMember.id;
+                        members.push({...localMember, id});
+                        names.add(localMember.name);
+                        ids.add(id);
+                        changed = true;
+                    }
+                    if (members.length) months[key] = members;
+                }
+                return changed;
+            }, '이 기기 명단과 공유 명단을 합쳤습니다.');
         };
 
         window.renderGuildMembers = function() {
-            window.ensureMonthData();
-            const activeData = window.guildDataByMonth[window.getActiveKey()];
+            const activeData = window.guildDataByMonth[window.getActiveKey()] || [];
 
             const masterContainer = document.getElementById('guild-master-container');
             const adminContainer = document.getElementById('guild-admin-container');
@@ -2115,7 +2189,17 @@ if (!storageAvailable) $(&#x27;#storage-note&#x27;).textContent=&#x27;브라우�
 
                 const tag = document.createElement('div');
                 tag.className = `flex items-center gap-2 px-3 py-1.5 rounded font-bold text-sm shadow-sm transition-colors ${m.isVerified ? 'bg-zinc-700 text-gray-200' : 'bg-red-600 text-white border border-red-500/50'}`;
-                tag.innerHTML = `<span>${escapeText(m.name)}</span><button onclick="removeGuildMember('${m.id}')" class="text-xs opacity-50 hover:opacity-100 focus:outline-none">✕</button>`;
+                const nickname = document.createElement('span');
+                nickname.textContent = m.name;
+                const remove = document.createElement('button');
+                remove.type = 'button';
+                remove.dataset.guildDelete = '';
+                remove.className = 'text-xs opacity-50 hover:opacity-100 disabled:opacity-25';
+                remove.setAttribute('aria-label', m.name + ' 삭제');
+                remove.textContent = '✕';
+                remove.disabled = !guildOnline || guildWritePending;
+                remove.onclick = () => window.removeGuildMember(m.id);
+                tag.append(nickname, remove);
                 
                 if (m.role === 'master') masterContainer.appendChild(tag);
                 else if (m.role === 'admin') adminContainer.appendChild(tag);
@@ -2123,7 +2207,7 @@ if (!storageAvailable) $(&#x27;#storage-note&#x27;).textContent=&#x27;브라우�
 
                 const dragItem = document.createElement('div');
                 dragItem.id = m.id;
-                dragItem.draggable = true;
+                dragItem.draggable = guildOnline;
                 dragItem.ondragstart = window.dragMember;
                 let roleIcon = m.role === 'master' ? '👑' : (m.role === 'admin' ? '🛡️' : '👤');
                 dragItem.className = "bg-[#242427] border border-zinc-600 hover:border-[#5b66f5] text-white p-3 rounded cursor-grab active:cursor-grabbing font-bold shadow transition-colors flex justify-between items-center group";
@@ -2150,17 +2234,16 @@ if (!storageAvailable) $(&#x27;#storage-note&#x27;).textContent=&#x27;브라우�
         window.dragMember = function(ev) { ev.dataTransfer.setData("memberId", ev.target.id); };
         window.dropMember = function(ev, isVerifiedTarget) {
             ev.preventDefault();
-            const id = ev.dataTransfer.getData("memberId");
-            const activeData = window.guildDataByMonth[window.getActiveKey()];
-            const member = activeData.find(m => m.id === id);
-            
-            if (member && member.isVerified !== isVerifiedTarget) {
+            const key = window.getActiveKey();
+            const id = ev.dataTransfer.getData('memberId');
+            saveGuildChange(months => {
+                const member = months[key]?.find(member => member.id === id);
+                if (!member || member.isVerified === isVerifiedTarget) return false;
                 member.isVerified = isVerifiedTarget;
-                window.saveGuildData(); 
-                window.renderGuildMembers();
-            }
+                return true;
+            }, '길드스킬 인증 상태를 저장했습니다.');
         };
-        
+
         window.addEventListener('DOMContentLoaded', function() {
             document.getElementById('raid-planner').addEventListener('load', fitRaidPlanner);
             document.getElementById('month-display').textContent = `${window.activeYear}년 ${window.activeMonth}월`;
@@ -2171,6 +2254,53 @@ if (!storageAvailable) $(&#x27;#storage-note&#x27;).textContent=&#x27;브라우�
             calcDist();
             renderBossBoard();
         });
+    </script>
+    <script type="module">
+        const sdk = 'https://www.gstatic.com/firebasejs/11.6.1';
+        const timeout = setTimeout(() => {
+            window.setGuildConnection(null, false, '공유 명단 연결이 지연되고 있습니다.');
+        }, 12000);
+
+        try {
+            const [{initializeApp}, {getAuth, signInAnonymously}, firestore] = await Promise.all([
+                import(sdk + '/firebase-app.js'),
+                import(sdk + '/firebase-auth.js'),
+                import(sdk + '/firebase-firestore.js')
+            ]);
+            const firebaseConfig = {
+            apiKey: "AIzaSyA6-WVBhlZx8PA8qTmrDlR03O0lIvdoRDc",
+            authDomain: "fighting-dog.firebaseapp.com",
+            projectId: "fighting-dog",
+            storageBucket: "fighting-dog.firebasestorage.app",
+            messagingSenderId: "254470661072",
+            appId: "1:254470661072:web:56207d4a96e0af6459cfd5",
+            measurementId: "G-WLCQFQFE02"
+        };
+            const app = initializeApp(firebaseConfig);
+            const auth = getAuth(app);
+            await auth.authStateReady();
+            if (!auth.currentUser) await signInAnonymously(auth);
+            const db = firestore.getFirestore(app);
+            const guildDocument = firestore.doc(db, 'artifacts', 'fighting-dog', 'public', 'data', 'guildData', 'monthlyMembers');
+
+            window.setGuildCloudWrite(change => firestore.runTransaction(db, async transaction => {
+                const before = await transaction.get(guildDocument);
+                const months = normalizeGuildMonths(before.data()?.data);
+                if (change(months)) transaction.set(guildDocument, {data: months}, {mergeFields: ['data']});
+            }));
+
+            firestore.onSnapshot(guildDocument, {includeMetadataChanges: true}, snapshot => {
+                if (snapshot.metadata.fromCache) return;
+                clearTimeout(timeout);
+                window.setGuildConnection(snapshot.data()?.data ?? {}, true, '공유 명단에 연결되었습니다.');
+            }, () => {
+                clearTimeout(timeout);
+                window.setGuildConnection(null, false, '공유 명단을 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요.');
+            });
+        } catch {
+            clearTimeout(timeout);
+            window.setGuildConnection(null, false, '공유 명단에 연결하지 못했습니다. 새로고침 후 다시 시도해 주세요.');
+        }
     </script>
 </body>
 </html>
