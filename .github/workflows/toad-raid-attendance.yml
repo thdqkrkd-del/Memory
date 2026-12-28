@@ -1,0 +1,92 @@
+name: 두꺼비 1공대 참석 체크
+
+on:
+  schedule:
+    - cron: '0 5 * * 0'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  attendance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      DISCORD_WEBHOOK_URL: ${{ secrets.TOAD_RAID_DISCORD_WEBHOOK_URL }}
+      DISCORD_ROLE_ID: '1580106586175836331'
+      DISCORD_CHANNEL_ID: '1585151513892884660'
+      EVENT_NAME: ${{ github.event_name }}
+    steps:
+      - name: 채널 확인 및 참석 투표 게시
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import sys
+          from datetime import datetime, timedelta
+          from urllib.error import HTTPError, URLError
+          from urllib.parse import urlsplit
+          from urllib.request import Request, urlopen
+          from zoneinfo import ZoneInfo
+
+          channel_id = os.environ['DISCORD_CHANNEL_ID']
+          role_id = os.environ.get('DISCORD_ROLE_ID', '').strip()
+          webhook = urlsplit(os.environ.get('DISCORD_WEBHOOK_URL', '').strip())
+
+          if not re.fullmatch(r'[0-9]{17,20}', role_id) or role_id == channel_id:
+              sys.exit('두꺼비[1공대] 역할 ID가 올바르지 않습니다.')
+          if (webhook.scheme != 'https' or webhook.netloc != 'discord.com'
+              or not re.fullmatch(r'/api(?:/v[0-9]+)?/webhooks/[0-9]{17,20}/[A-Za-z0-9_-]+', webhook.path)
+              or webhook.query or webhook.fragment):
+              sys.exit('TOAD_RAID_DISCORD_WEBHOOK_URL에 Discord에서 복사한 웹훅 URL을 설정하세요.')
+
+          def request_discord(url, payload=None):
+              headers = {'User-Agent': 'ToadRaidAttendance/1.0'}
+              data = None
+              if payload is not None:
+                  headers['Content-Type'] = 'application/json'
+                  data = json.dumps(payload, ensure_ascii=False).encode('utf-8')
+              try:
+                  with urlopen(Request(url, data=data, headers=headers), timeout=20) as response:
+                      return json.load(response)
+              except HTTPError as error:
+                  sys.exit(f'Discord 요청 실패 (HTTP {error.code}). 채널 설정과 웹훅을 확인하세요.')
+              except (URLError, TimeoutError, ValueError):
+                  sys.exit('Discord 연결 또는 응답 확인 실패. 재시도 전 채널에 글이 올라갔는지 확인하세요.')
+
+          webhook_url = webhook.geturl()
+          if request_discord(webhook_url).get('channel_id') != channel_id:
+              sys.exit('웹훅이 지정된 두꺼비-영주 채널에 연결되어 있지 않습니다.')
+
+          if os.environ['EVENT_NAME'] != 'schedule':
+              print('채널 연결 확인 완료. 수동 실행에서는 공지나 태그를 보내지 않습니다.')
+              sys.exit(0)
+
+          today = datetime.now(ZoneInfo('Asia/Seoul')).date()
+          days_to_wednesday = (2 - today.weekday()) % 7 or 7
+          raid = today + timedelta(days=days_to_wednesday)
+          if today.weekday() != 6:
+              sys.exit('일요일 예약 실행만 공지를 게시합니다.')
+          message = request_discord(webhook_url + '?wait=true', {
+              'username': '추억 공대AI',
+              'content': f'**🐸 두꺼비 1공대 참석 체크**\n**{raid.month}월 {raid.day}일(수) 20:30**\n<@&{role_id}>',
+              'allowed_mentions': {'parse': [], 'roles': [role_id]},
+              'poll': {
+                  'question': {'text': '참석 가능 여부를 선택해 주세요.'},
+                  'answers': [
+                      {'poll_media': {'text': '참석 가능', 'emoji': {'name': '✅'}}},
+                      {'poll_media': {'text': '참석 불가', 'emoji': {'name': '❌'}}}
+                  ],
+                  'duration': 78,
+                  'allow_multiselect': False,
+                  'layout_type': 1
+              }
+          })
+          if not message.get('id') or not message.get('poll'):
+              sys.exit('Discord에서 투표 게시를 확인하지 못했습니다.')
+          print('참석 투표를 게시했습니다.')
+          if role_id not in message.get('mention_roles', []):
+              sys.exit('투표는 게시됐지만 역할 태그가 확인되지 않았습니다. 역할의 멘션 권한을 확인하세요.')
+          PY
