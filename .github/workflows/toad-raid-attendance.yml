@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     env:
-      DISCORD_WEBHOOK_URL: ${{ secrets.TOAD_RAID_DISCORD_WEBHOOK_URL }}
+      DISCORD_WEBHOOK_URL: ${{ https://discord.com/api/webhooks/1586927277914984510/oA9sY_vu5pkcEntcvaAPozDh768JFeF8lvlXIup1f7hN7zFROTpXIAqixVZQGcs3iqaX }}
       DISCORD_ROLE_ID: '1580106586175836331'
       DISCORD_CHANNEL_ID: '1585151513892884660'
       EVENT_NAME: ${{ github.event_name }}
